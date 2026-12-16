@@ -11,7 +11,7 @@ The Mime It brand, shared by every app. One token file generates what each platf
 Apps pin a git tag, so each one upgrades when it is ready.
 
 ```bash
-npm install github:tarekelbachir/mimeit-design-system#v0.1.0
+npm install github:tarekelbachir/mimeit-design-system#v1.0.0
 ```
 
 If this repository is private, each app's CI needs read access to it.
@@ -44,7 +44,7 @@ Import after Ionic's own CSS, including `palettes/dark.class.css`:
 In `Packages/manifest.json`:
 
 ```json
-"com.mimeit.design": "https://github.com/tarekelbachir/mimeit-design-system.git?path=/dist/unity#v0.1.0"
+"com.mimeit.design": "https://github.com/tarekelbachir/mimeit-design-system.git?path=/dist/unity#v1.0.0"
 ```
 
 Use `MimeColors.Light.Action` in C#, or `MimeTokens.uss` in UI Toolkit. Bangers is not in the Unity package.
@@ -53,7 +53,7 @@ Use `MimeColors.Light.Action` in C#, or `MimeTokens.uss` in UI Toolkit. Bangers 
 
 ```ts
 import { tokens } from '@mimeit/design-system';
-tokens.color.dark.action; // "#f7c948"
+tokens.color.dark.action; // "#f2b632"
 ```
 
 ## Dark theme

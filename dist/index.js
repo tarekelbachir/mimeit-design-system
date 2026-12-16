@@ -2,58 +2,60 @@
 export const tokens = {
   "color": {
     "light": {
-      "bg": "#fff6ea",
-      "surface": "#fffaf2",
-      "surfaceSunken": "#ffe6c9",
-      "text": "#211626",
-      "textMuted": "#6a5b76",
-      "textAccent": "#a83c14",
-      "textSuccess": "#17694d",
-      "textDanger": "#b32a3a",
-      "outline": "#211626",
-      "outlineControl": "#6a5b76",
-      "shadow": "#211626",
-      "focus": "#a83c14",
-      "action": "#f7c948",
-      "onAction": "#211626",
-      "actionEdge": "#211626",
-      "energy": "#f2673a",
-      "onEnergy": "#211626",
-      "energyEdge": "#211626",
-      "success": "#2dbf8e",
-      "onSuccess": "#211626",
-      "successEdge": "#211626",
-      "danger": "#c93344",
-      "onDanger": "#fff7eb",
-      "dangerEdge": "#211626",
-      "wave": "#f2673a"
+      "bg": "#f7efe0",
+      "surface": "#fffaf0",
+      "surfaceSunken": "#efdfc4",
+      "text": "#1f2a44",
+      "textMuted": "#596278",
+      "textAccent": "#a3401c",
+      "textSuccess": "#1b6b61",
+      "textDanger": "#a02c42",
+      "outline": "#1f2a44",
+      "outlineControl": "#596278",
+      "shadow": "#1f2a44",
+      "focus": "#a3401c",
+      "action": "#f2b632",
+      "onAction": "#1f2a44",
+      "actionEdge": "#1f2a44",
+      "energy": "#f07a50",
+      "onEnergy": "#1f2a44",
+      "energyEdge": "#1f2a44",
+      "success": "#38b2a2",
+      "onSuccess": "#1f2a44",
+      "successEdge": "#1f2a44",
+      "danger": "#b8324b",
+      "onDanger": "#fffaf0",
+      "dangerEdge": "#1f2a44",
+      "wave": "#f07a50",
+      "misprint": "#f07a50"
     },
     "dark": {
-      "bg": "#1b1623",
-      "surface": "#2a2036",
-      "surfaceSunken": "#0f0b16",
-      "text": "#fff7eb",
-      "textMuted": "#b7a8c3",
-      "textAccent": "#ff9a6b",
-      "textSuccess": "#5fd3ab",
-      "textDanger": "#ff8a96",
-      "outline": "#0f0b16",
-      "outlineControl": "#8d7c9c",
-      "shadow": "#0f0b16",
-      "focus": "#f7c948",
-      "action": "#f7c948",
-      "onAction": "#211626",
-      "actionEdge": "#8a5f14",
-      "energy": "#f2673a",
-      "onEnergy": "#211626",
-      "energyEdge": "#7a2d10",
-      "success": "#2dbf8e",
-      "onSuccess": "#211626",
-      "successEdge": "#125440",
-      "danger": "#c93344",
-      "onDanger": "#fff7eb",
-      "dangerEdge": "#6b1521",
-      "wave": "#a83c14"
+      "bg": "#141b2d",
+      "surface": "#1f2840",
+      "surfaceSunken": "#0b1020",
+      "text": "#fbf3e4",
+      "textMuted": "#aab2c5",
+      "textAccent": "#ffa27f",
+      "textSuccess": "#6fd6c7",
+      "textDanger": "#ff92a3",
+      "outline": "#0b1020",
+      "outlineControl": "#7f8aa3",
+      "shadow": "#0b1020",
+      "focus": "#f2b632",
+      "action": "#f2b632",
+      "onAction": "#1f2a44",
+      "actionEdge": "#8a6416",
+      "energy": "#f07a50",
+      "onEnergy": "#1f2a44",
+      "energyEdge": "#7a3218",
+      "success": "#38b2a2",
+      "onSuccess": "#1f2a44",
+      "successEdge": "#17564d",
+      "danger": "#b8324b",
+      "onDanger": "#fffaf0",
+      "dangerEdge": "#5e1626",
+      "wave": "#a3401c",
+      "misprint": "#f07a50"
     }
   },
   "font": {
@@ -66,7 +68,7 @@ export const tokens = {
     "lead": "1.125rem",
     "button": "1.5rem",
     "title": "1.75rem",
-    "headline": "2.5rem",
+    "headline": "3rem",
     "word": "clamp(2.5rem, 15cqi, 6rem)",
     "stage": "clamp(3.5rem, 22cqi, 9rem)"
   },
@@ -85,20 +87,22 @@ export const tokens = {
     "pill": "999px"
   },
   "stroke": {
-    "line": "0.125rem",
+    "line": "0.1875rem",
     "focus": "0.1875rem"
   },
   "punch": {
-    "sm": "0.125rem",
-    "md": "0.25rem"
+    "md": "0.375rem",
+    "lg": "0.5rem",
+    "ink": "0.06em"
   },
   "size": {
     "tap": "3rem",
     "tapLg": "3.75rem"
   },
   "tilt": {
-    "button": "-0.8deg",
-    "sticker": "-2deg"
+    "button": "-1.5deg",
+    "sticker": "-4deg",
+    "row": "0.8deg"
   },
   "motion": {
     "fast": "140ms",
@@ -106,6 +110,7 @@ export const tokens = {
     "slow": "420ms"
   },
   "ease": {
-    "spring": "cubic-bezier(0.22, 1, 0.36, 1)"
+    "spring": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "pop": "cubic-bezier(0.34, 1.56, 0.64, 1)"
   }
 };

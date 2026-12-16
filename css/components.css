@@ -20,6 +20,8 @@
 :lang(ja), :lang(ko), :lang(zh) { --mime-script-scale: 0.85; }
 
 .mime-title { font-size: var(--mime-text-title); }
+/* Double ink: a hard, offset misprint behind Bangers headings. */
+.mime-title, .mime-headline, .mime-stage-name, .mime-word { text-shadow: var(--mime-punch-ink) var(--mime-punch-ink) 0 var(--mime-color-misprint); }
 .mime-headline { font-size: var(--mime-text-headline); }
 .mime-stage-name { font-size: calc(var(--mime-text-stage) * var(--mime-script-scale, 1)); line-height: 1; }
 .mime-muted { color: var(--mime-color-text-muted); }
@@ -30,6 +32,7 @@
   --mime-on-fill: var(--mime-color-on-action);
   --mime-edge: var(--mime-color-action-edge);
   --mime-depth: var(--mime-punch-md);
+  --mime-press: var(--mime-punch-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +44,7 @@
   color: var(--mime-on-fill);
   box-shadow: var(--mime-depth) var(--mime-depth) 0 var(--mime-edge);
   cursor: pointer;
-  transition: transform var(--mime-motion-fast) var(--mime-ease-spring), box-shadow var(--mime-motion-fast) var(--mime-ease-spring);
+  transition: transform var(--mime-motion-fast) var(--mime-ease-pop), box-shadow var(--mime-motion-fast) var(--mime-ease-pop);
 }
 .mime-button {
   padding: var(--mime-space-2) var(--mime-space-6);
@@ -55,13 +58,18 @@
 }
 .mime-icon-button { width: var(--mime-size-tap); padding: 0; }
 .mime-icon-button svg { width: 1.5rem; height: 1.5rem; }
-.mime-button--large { min-height: var(--mime-size-tap-lg); padding-inline: var(--mime-space-12); font-size: var(--mime-text-headline); }
+.mime-button--large { --mime-depth: var(--mime-punch-lg); --mime-press: var(--mime-punch-lg); min-height: var(--mime-size-tap-lg); padding-inline: var(--mime-space-12); font-size: var(--mime-text-headline); }
 .mime-button--energy { --mime-fill: var(--mime-color-energy); --mime-on-fill: var(--mime-color-on-energy); --mime-edge: var(--mime-color-energy-edge); }
 .mime-button--success { --mime-fill: var(--mime-color-success); --mime-on-fill: var(--mime-color-on-success); --mime-edge: var(--mime-color-success-edge); }
 .mime-button--danger { --mime-fill: var(--mime-color-danger); --mime-on-fill: var(--mime-color-on-danger); --mime-edge: var(--mime-color-danger-edge); }
-.mime-button:active:not(:disabled), .mime-icon-button:active:not(:disabled) {
-  transform: translate(var(--mime-punch-sm), var(--mime-punch-sm));
-  --mime-depth: var(--mime-punch-sm);
+/* Press: the block travels its full depth into its shadow, which closes; it springs back on release. */
+.mime-button:active:not(:disabled) {
+  transform: translate(var(--mime-press), var(--mime-press)) rotate(var(--mime-tilt-button));
+  --mime-depth: 0rem;
+}
+.mime-icon-button:active:not(:disabled) {
+  transform: translate(var(--mime-press), var(--mime-press));
+  --mime-depth: 0rem;
 }
 .mime-button:disabled, .mime-icon-button:disabled {
   --mime-fill: var(--mime-color-surface-sunken);
@@ -206,7 +214,14 @@
 .mime-ranking { display: grid; gap: var(--mime-space-3); padding: 0; list-style: none; }
 .mime-rank { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-3); padding: var(--mime-space-3); }
 .mime-rank__stats { display: flex; flex-wrap: wrap; gap: var(--mime-space-2); margin-top: var(--mime-space-1); }
+.mime-rank:nth-child(odd) { transform: rotate(calc(var(--mime-tilt-row) * -0.75)); }
+.mime-rank:nth-child(even) { transform: rotate(var(--mime-tilt-row)); }
 .mime-rank--first { border-color: var(--mime-color-action-edge); background: var(--mime-color-action); color: var(--mime-color-on-action); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge); }
+
+/* Turn: the "you're up" screen is one loud yellow sheet. Text is on-action; buttons turn to paper so they still stand out. */
+.mime-stage.mime-stage--turn { background: var(--mime-color-action); color: var(--mime-color-on-action); }
+.mime-stage--turn .mime-muted { color: var(--mime-color-on-action); }
+.mime-stage--turn .mime-button:not(:disabled) { --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-action-edge); }
 
 /* Notice: empty, loading and error states share one shape. */
 .mime-notice { display: grid; justify-items: center; gap: var(--mime-space-3); padding: var(--mime-space-8) var(--mime-space-4); text-align: center; }
@@ -247,7 +262,7 @@
 .mime-stage__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mime-space-4); }
 .mime-word { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1)); }
 .mime-word--secondary { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1) * 0.65); }
-.mime-enter { animation: mime-enter var(--mime-motion-slow) var(--mime-ease-spring) both; }
+.mime-enter { animation: mime-enter var(--mime-motion-slow) var(--mime-ease-pop) both; }
 @keyframes mime-enter { from { opacity: 0; transform: translateY(1.5rem) scale(0.94); } }
 
 [class^='mime-']:focus-visible, [class*=' mime-']:focus-visible {
@@ -260,4 +275,43 @@
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
   }
+}
+
+/* Backdrop: a still, printed background.
+   Rays burst from behind the one loud thing; cut-outs sit in the corners, away from text.
+   Nothing moves after the entrance. */
+.mime-backdrop { --mime-backdrop-x: 50%; --mime-backdrop-y: 50%; position: relative; isolation: isolate; overflow: hidden; background: var(--mime-color-bg); }
+:where(.mime-backdrop--rays)::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at var(--mime-backdrop-x) var(--mime-backdrop-y),
+    var(--mime-color-surface-sunken) 0deg 11.25deg, var(--mime-color-bg) 11.25deg 22.5deg);
+  animation: mime-rays-in var(--mime-motion-slow) var(--mime-ease-spring) both;
+}
+@keyframes mime-rays-in { from { transform: rotate(-8deg) scale(0.94); opacity: 0; } }
+.mime-backdrop__cut {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: var(--mime-stroke-line) solid var(--mime-color-outline);
+  border-radius: var(--mime-radius-control);
+  background: var(--mime-color-surface);
+  box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow);
+  animation: mime-cut-in var(--mime-motion-slow) var(--mime-ease-spring) both;
+}
+.mime-backdrop__cut:nth-of-type(1) { top: -2rem; left: -2rem; width: 7rem; height: 6rem; transform: rotate(-8deg);
+  background: var(--mime-color-action); border-color: var(--mime-color-action-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge); }
+.mime-backdrop__cut:nth-of-type(2) { top: 1rem; right: -1.5rem; width: 5rem; height: 4rem; border-radius: var(--mime-radius-card); transform: rotate(10deg);
+  background: var(--mime-color-energy); border-color: var(--mime-color-energy-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-energy-edge); }
+.mime-backdrop__cut:nth-of-type(3) { bottom: 30%; left: -4rem; width: 7rem; height: 3rem; border-radius: var(--mime-radius-pill); transform: rotate(-6deg);
+  background: var(--mime-color-success); border-color: var(--mime-color-success-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-success-edge); }
+.mime-backdrop__cut:nth-of-type(4) { bottom: -2rem; right: -2rem; width: 6rem; height: 6rem; transform: rotate(14deg); }
+.mime-backdrop__cut:nth-of-type(n+5) { display: none; }
+@keyframes mime-cut-in { from { opacity: 0; translate: 0 1.5rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.mime-backdrop--rays)::before, .mime-backdrop__cut { animation: none; }
 }

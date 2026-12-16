@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mime It home scene</title>
-<!-- Prototype. Tokens, base and components below are copied from this repository at v0.1.0. -->
-<style>
-/* Generated from tokens/design-tokens.json. Do not edit. */
+<!-- Prototype. Tokens, base and components below are copied from this repository at v1.0.0. -->
+<style>/* Generated from tokens/design-tokens.json. Do not edit. */
 :root {
   --mime-font-display: Bangers, system-ui, sans-serif;
   --mime-font-body: system-ui, sans-serif;
@@ -15,7 +14,7 @@
   --mime-text-lead: 1.125rem;
   --mime-text-button: 1.5rem;
   --mime-text-title: 1.75rem;
-  --mime-text-headline: 2.5rem;
+  --mime-text-headline: 3rem;
   --mime-text-word: clamp(2.5rem, 15cqi, 6rem);
   --mime-text-stage: clamp(3.5rem, 22cqi, 9rem);
   --mime-space-1: 0.25rem;
@@ -28,76 +27,80 @@
   --mime-radius-control: 0.75rem;
   --mime-radius-card: 1.25rem;
   --mime-radius-pill: 999px;
-  --mime-stroke-line: 0.125rem;
+  --mime-stroke-line: 0.1875rem;
   --mime-stroke-focus: 0.1875rem;
-  --mime-punch-sm: 0.125rem;
-  --mime-punch-md: 0.25rem;
+  --mime-punch-md: 0.375rem;
+  --mime-punch-lg: 0.5rem;
+  --mime-punch-ink: 0.06em;
   --mime-size-tap: 3rem;
   --mime-size-tap-lg: 3.75rem;
-  --mime-tilt-button: -0.8deg;
-  --mime-tilt-sticker: -2deg;
+  --mime-tilt-button: -1.5deg;
+  --mime-tilt-sticker: -4deg;
+  --mime-tilt-row: 0.8deg;
   --mime-motion-fast: 140ms;
   --mime-motion-base: 240ms;
   --mime-motion-slow: 420ms;
   --mime-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --mime-color-bg: #fff6ea;
-  --mime-color-surface: #fffaf2;
-  --mime-color-surface-sunken: #ffe6c9;
-  --mime-color-text: #211626;
-  --mime-color-text-muted: #6a5b76;
-  --mime-color-text-accent: #a83c14;
-  --mime-color-text-success: #17694d;
-  --mime-color-text-danger: #b32a3a;
-  --mime-color-outline: #211626;
-  --mime-color-outline-control: #6a5b76;
-  --mime-color-shadow: #211626;
-  --mime-color-focus: #a83c14;
-  --mime-color-action: #f7c948;
-  --mime-color-on-action: #211626;
-  --mime-color-action-edge: #211626;
-  --mime-color-energy: #f2673a;
-  --mime-color-on-energy: #211626;
-  --mime-color-energy-edge: #211626;
-  --mime-color-success: #2dbf8e;
-  --mime-color-on-success: #211626;
-  --mime-color-success-edge: #211626;
-  --mime-color-danger: #c93344;
-  --mime-color-on-danger: #fff7eb;
-  --mime-color-danger-edge: #211626;
-  --mime-color-wave: #f2673a;
+  --mime-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mime-color-bg: #f7efe0;
+  --mime-color-surface: #fffaf0;
+  --mime-color-surface-sunken: #efdfc4;
+  --mime-color-text: #1f2a44;
+  --mime-color-text-muted: #596278;
+  --mime-color-text-accent: #a3401c;
+  --mime-color-text-success: #1b6b61;
+  --mime-color-text-danger: #a02c42;
+  --mime-color-outline: #1f2a44;
+  --mime-color-outline-control: #596278;
+  --mime-color-shadow: #1f2a44;
+  --mime-color-focus: #a3401c;
+  --mime-color-action: #f2b632;
+  --mime-color-on-action: #1f2a44;
+  --mime-color-action-edge: #1f2a44;
+  --mime-color-energy: #f07a50;
+  --mime-color-on-energy: #1f2a44;
+  --mime-color-energy-edge: #1f2a44;
+  --mime-color-success: #38b2a2;
+  --mime-color-on-success: #1f2a44;
+  --mime-color-success-edge: #1f2a44;
+  --mime-color-danger: #b8324b;
+  --mime-color-on-danger: #fffaf0;
+  --mime-color-danger-edge: #1f2a44;
+  --mime-color-wave: #f07a50;
+  --mime-color-misprint: #f07a50;
 }
 
 :root[data-theme='dark'], :root.dark, :root.ion-palette-dark {
-  --mime-color-bg: #1b1623;
-  --mime-color-surface: #2a2036;
-  --mime-color-surface-sunken: #0f0b16;
-  --mime-color-text: #fff7eb;
-  --mime-color-text-muted: #b7a8c3;
-  --mime-color-text-accent: #ff9a6b;
-  --mime-color-text-success: #5fd3ab;
-  --mime-color-text-danger: #ff8a96;
-  --mime-color-outline: #0f0b16;
-  --mime-color-outline-control: #8d7c9c;
-  --mime-color-shadow: #0f0b16;
-  --mime-color-focus: #f7c948;
-  --mime-color-action: #f7c948;
-  --mime-color-on-action: #211626;
-  --mime-color-action-edge: #8a5f14;
-  --mime-color-energy: #f2673a;
-  --mime-color-on-energy: #211626;
-  --mime-color-energy-edge: #7a2d10;
-  --mime-color-success: #2dbf8e;
-  --mime-color-on-success: #211626;
-  --mime-color-success-edge: #125440;
-  --mime-color-danger: #c93344;
-  --mime-color-on-danger: #fff7eb;
-  --mime-color-danger-edge: #6b1521;
-  --mime-color-wave: #a83c14;
+  --mime-color-bg: #141b2d;
+  --mime-color-surface: #1f2840;
+  --mime-color-surface-sunken: #0b1020;
+  --mime-color-text: #fbf3e4;
+  --mime-color-text-muted: #aab2c5;
+  --mime-color-text-accent: #ffa27f;
+  --mime-color-text-success: #6fd6c7;
+  --mime-color-text-danger: #ff92a3;
+  --mime-color-outline: #0b1020;
+  --mime-color-outline-control: #7f8aa3;
+  --mime-color-shadow: #0b1020;
+  --mime-color-focus: #f2b632;
+  --mime-color-action: #f2b632;
+  --mime-color-on-action: #1f2a44;
+  --mime-color-action-edge: #8a6416;
+  --mime-color-energy: #f07a50;
+  --mime-color-on-energy: #1f2a44;
+  --mime-color-energy-edge: #7a3218;
+  --mime-color-success: #38b2a2;
+  --mime-color-on-success: #1f2a44;
+  --mime-color-success-edge: #17564d;
+  --mime-color-danger: #b8324b;
+  --mime-color-on-danger: #fffaf0;
+  --mime-color-danger-edge: #5e1626;
+  --mime-color-wave: #a3401c;
+  --mime-color-misprint: #f07a50;
 }
 
 :root { color-scheme: light; }
 :root[data-theme='dark'], :root.dark, :root.ion-palette-dark { color-scheme: dark; }
-
 /* Optional page reset. Skip it in apps that already have one (Tailwind, Ionic). */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -118,7 +121,6 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   outline: var(--mime-stroke-focus) solid var(--mime-color-focus);
   outline-offset: var(--mime-stroke-focus);
 }
-
 [class^='mime-'], [class*=' mime-'] { box-sizing: border-box; margin: 0; }
 
 .mime-button, .mime-icon-button, .mime-plain-button, .mime-player__name, .mime-field input { font: inherit; color: inherit; }
@@ -141,6 +143,8 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 :lang(ja), :lang(ko), :lang(zh) { --mime-script-scale: 0.85; }
 
 .mime-title { font-size: var(--mime-text-title); }
+/* Double ink: a hard, offset misprint behind Bangers headings. */
+.mime-title, .mime-headline, .mime-stage-name, .mime-word { text-shadow: var(--mime-punch-ink) var(--mime-punch-ink) 0 var(--mime-color-misprint); }
 .mime-headline { font-size: var(--mime-text-headline); }
 .mime-stage-name { font-size: calc(var(--mime-text-stage) * var(--mime-script-scale, 1)); line-height: 1; }
 .mime-muted { color: var(--mime-color-text-muted); }
@@ -151,6 +155,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   --mime-on-fill: var(--mime-color-on-action);
   --mime-edge: var(--mime-color-action-edge);
   --mime-depth: var(--mime-punch-md);
+  --mime-press: var(--mime-punch-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +167,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   color: var(--mime-on-fill);
   box-shadow: var(--mime-depth) var(--mime-depth) 0 var(--mime-edge);
   cursor: pointer;
-  transition: transform var(--mime-motion-fast) var(--mime-ease-spring), box-shadow var(--mime-motion-fast) var(--mime-ease-spring);
+  transition: transform var(--mime-motion-fast) var(--mime-ease-pop), box-shadow var(--mime-motion-fast) var(--mime-ease-pop);
 }
 .mime-button {
   padding: var(--mime-space-2) var(--mime-space-6);
@@ -176,13 +181,18 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 }
 .mime-icon-button { width: var(--mime-size-tap); padding: 0; }
 .mime-icon-button svg { width: 1.5rem; height: 1.5rem; }
-.mime-button--large { min-height: var(--mime-size-tap-lg); padding-inline: var(--mime-space-12); font-size: var(--mime-text-headline); }
+.mime-button--large { --mime-depth: var(--mime-punch-lg); --mime-press: var(--mime-punch-lg); min-height: var(--mime-size-tap-lg); padding-inline: var(--mime-space-12); font-size: var(--mime-text-headline); }
 .mime-button--energy { --mime-fill: var(--mime-color-energy); --mime-on-fill: var(--mime-color-on-energy); --mime-edge: var(--mime-color-energy-edge); }
 .mime-button--success { --mime-fill: var(--mime-color-success); --mime-on-fill: var(--mime-color-on-success); --mime-edge: var(--mime-color-success-edge); }
 .mime-button--danger { --mime-fill: var(--mime-color-danger); --mime-on-fill: var(--mime-color-on-danger); --mime-edge: var(--mime-color-danger-edge); }
-.mime-button:active:not(:disabled), .mime-icon-button:active:not(:disabled) {
-  transform: translate(var(--mime-punch-sm), var(--mime-punch-sm));
-  --mime-depth: var(--mime-punch-sm);
+/* Press: the block travels its full depth into its shadow, which closes; it springs back on release. */
+.mime-button:active:not(:disabled) {
+  transform: translate(var(--mime-press), var(--mime-press)) rotate(var(--mime-tilt-button));
+  --mime-depth: 0rem;
+}
+.mime-icon-button:active:not(:disabled) {
+  transform: translate(var(--mime-press), var(--mime-press));
+  --mime-depth: 0rem;
 }
 .mime-button:disabled, .mime-icon-button:disabled {
   --mime-fill: var(--mime-color-surface-sunken);
@@ -327,7 +337,14 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .mime-ranking { display: grid; gap: var(--mime-space-3); padding: 0; list-style: none; }
 .mime-rank { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-3); padding: var(--mime-space-3); }
 .mime-rank__stats { display: flex; flex-wrap: wrap; gap: var(--mime-space-2); margin-top: var(--mime-space-1); }
+.mime-rank:nth-child(odd) { transform: rotate(calc(var(--mime-tilt-row) * -0.75)); }
+.mime-rank:nth-child(even) { transform: rotate(var(--mime-tilt-row)); }
 .mime-rank--first { border-color: var(--mime-color-action-edge); background: var(--mime-color-action); color: var(--mime-color-on-action); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge); }
+
+/* Turn: the "you're up" screen is one loud yellow sheet. Text is on-action; buttons turn to paper so they still stand out. */
+.mime-stage.mime-stage--turn { background: var(--mime-color-action); color: var(--mime-color-on-action); }
+.mime-stage--turn .mime-muted { color: var(--mime-color-on-action); }
+.mime-stage--turn .mime-button:not(:disabled) { --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-action-edge); }
 
 /* Notice: empty, loading and error states share one shape. */
 .mime-notice { display: grid; justify-items: center; gap: var(--mime-space-3); padding: var(--mime-space-8) var(--mime-space-4); text-align: center; }
@@ -368,7 +385,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .mime-stage__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mime-space-4); }
 .mime-word { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1)); }
 .mime-word--secondary { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1) * 0.65); }
-.mime-enter { animation: mime-enter var(--mime-motion-slow) var(--mime-ease-spring) both; }
+.mime-enter { animation: mime-enter var(--mime-motion-slow) var(--mime-ease-pop) both; }
 @keyframes mime-enter { from { opacity: 0; transform: translateY(1.5rem) scale(0.94); } }
 
 [class^='mime-']:focus-visible, [class*=' mime-']:focus-visible {
@@ -383,6 +400,45 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   }
 }
 
+/* Backdrop: a still, printed background.
+   Rays burst from behind the one loud thing; cut-outs sit in the corners, away from text.
+   Nothing moves after the entrance. */
+.mime-backdrop { --mime-backdrop-x: 50%; --mime-backdrop-y: 50%; position: relative; isolation: isolate; overflow: hidden; background: var(--mime-color-bg); }
+:where(.mime-backdrop--rays)::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at var(--mime-backdrop-x) var(--mime-backdrop-y),
+    var(--mime-color-surface-sunken) 0deg 11.25deg, var(--mime-color-bg) 11.25deg 22.5deg);
+  animation: mime-rays-in var(--mime-motion-slow) var(--mime-ease-spring) both;
+}
+@keyframes mime-rays-in { from { transform: rotate(-8deg) scale(0.94); opacity: 0; } }
+.mime-backdrop__cut {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: var(--mime-stroke-line) solid var(--mime-color-outline);
+  border-radius: var(--mime-radius-control);
+  background: var(--mime-color-surface);
+  box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow);
+  animation: mime-cut-in var(--mime-motion-slow) var(--mime-ease-spring) both;
+}
+.mime-backdrop__cut:nth-of-type(1) { top: -2rem; left: -2rem; width: 7rem; height: 6rem; transform: rotate(-8deg);
+  background: var(--mime-color-action); border-color: var(--mime-color-action-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge); }
+.mime-backdrop__cut:nth-of-type(2) { top: 1rem; right: -1.5rem; width: 5rem; height: 4rem; border-radius: var(--mime-radius-card); transform: rotate(10deg);
+  background: var(--mime-color-energy); border-color: var(--mime-color-energy-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-energy-edge); }
+.mime-backdrop__cut:nth-of-type(3) { bottom: 30%; left: -4rem; width: 7rem; height: 3rem; border-radius: var(--mime-radius-pill); transform: rotate(-6deg);
+  background: var(--mime-color-success); border-color: var(--mime-color-success-edge); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-success-edge); }
+.mime-backdrop__cut:nth-of-type(4) { bottom: -2rem; right: -2rem; width: 6rem; height: 6rem; transform: rotate(14deg); }
+.mime-backdrop__cut:nth-of-type(n+5) { display: none; }
+@keyframes mime-cut-in { from { opacity: 0; translate: 0 1.5rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.mime-backdrop--rays)::before, .mime-backdrop__cut { animation: none; }
+}
+
 /* Bangers ships one weight and only Latin glyphs. Declaring the full range stops
    browsers from faking bold, while fallback scripts (Arabic, Cyrillic, CJK) get
    a true 900 weight from the system font. */
@@ -392,7 +448,6 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   font-weight: 100 900;
   font-display: swap;
 }
-
 </style>
 <style>
 /* Scene colors reuse existing roles, so the artwork stays on the palette in both themes. */

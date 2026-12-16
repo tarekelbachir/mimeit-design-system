@@ -1,6 +1,6 @@
 {
   "name": "@mimeit/design-system",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Mime It brand: design tokens, CSS components and adapters for Tailwind, Ionic, TypeScript and Unity.",
