@@ -1,79 +1,235 @@
-# Mime It design model
+---
+version: alpha
+name: Mime It
+description: Shared brand for every Mime It app, a party game played by passing one phone around a room.
+colors:
+  bg: "#fff6ea"
+  surface: "#fffaf2"
+  surface-sunken: "#ffe6c9"
+  text: "#211626"
+  text-muted: "#6a5b76"
+  text-accent: "#a83c14"
+  text-success: "#17694d"
+  text-danger: "#b32a3a"
+  outline: "#211626"
+  outline-control: "#6a5b76"
+  shadow: "#211626"
+  focus: "#a83c14"
+  action: "#f7c948"
+  on-action: "#211626"
+  action-edge: "#211626"
+  energy: "#f2673a"
+  on-energy: "#211626"
+  energy-edge: "#211626"
+  success: "#2dbf8e"
+  on-success: "#211626"
+  success-edge: "#211626"
+  danger: "#c93344"
+  on-danger: "#fff7eb"
+  danger-edge: "#211626"
+  wave: "#f2673a"
+typography:
+  display:
+    fontFamily: Bangers, system-ui, sans-serif
+    fontWeight: 900
+    lineHeight: 1.05
+    letterSpacing: 0.04em
+  headline:
+    fontFamily: Bangers, system-ui, sans-serif
+    fontSize: 2.5rem
+    fontWeight: 900
+    lineHeight: 1.05
+    letterSpacing: 0.04em
+  title:
+    fontFamily: Bangers, system-ui, sans-serif
+    fontSize: 1.75rem
+    fontWeight: 900
+    lineHeight: 1.05
+    letterSpacing: 0.04em
+  button:
+    fontFamily: Bangers, system-ui, sans-serif
+    fontSize: 1.5rem
+    fontWeight: 900
+    lineHeight: 1.1
+    letterSpacing: 0.06em
+  lead:
+    fontFamily: system-ui, sans-serif
+    fontSize: 1.125rem
+  body:
+    fontFamily: system-ui, sans-serif
+    fontSize: 1rem
+    lineHeight: 1.5
+  caption:
+    fontFamily: system-ui, sans-serif
+    fontSize: 0.8125rem
+rounded:
+  control: 0.75rem
+  card: 1.25rem
+  pill: 999px
+spacing:
+  "1": 0.25rem
+  "2": 0.5rem
+  "3": 0.75rem
+  "4": 1rem
+  "6": 1.5rem
+  "8": 2rem
+  "12": 3rem
+motion:
+  fast:
+    duration: 140ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  base:
+    duration: 240ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  slow:
+    duration: 420ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+components:
+  button:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.on-action}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    height: 3rem
+  button-energy:
+    backgroundColor: "{colors.energy}"
+    textColor: "{colors.on-energy}"
+  button-success:
+    backgroundColor: "{colors.success}"
+    textColor: "{colors.on-success}"
+  button-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.on-danger}"
+  button-large:
+    typography: "{typography.headline}"
+    height: 3.75rem
+  button-disabled:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.text-muted}"
+  plain-button:
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: 3rem
+  plain-button-danger:
+    textColor: "{colors.text-danger}"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+  field:
+    backgroundColor: "{colors.surface-sunken}"
+    typography: "{typography.lead}"
+    rounded: "{rounded.pill}"
+    height: 3.75rem
+---
 
-Extracted from `mimeit-monorepo/apps/mobile` (Ionic V1) and cleaned up as the shared brand for every app.
-Values live in [`tokens/design-tokens.json`](tokens/design-tokens.json); this file explains the choices.
+# Mime It
 
-## Idea
+## Overview
 
-A printed party game that came to life. Screens look like cut paper: warm stock, thick ink
-lines, blocks that press into their own shadow. The phone is passed around a room, so the one
-thing that matters on each screen is readable from two metres away.
+A printed party game that came to life. Screens look like cut paper: warm stock, thick ink lines, blocks that press into their own shadow. The phone is passed around a room, so the one thing that matters on each screen is readable from two metres away.
 
-## Principles
+Give each screen one loud thing: a name, a word or a score. Keep everything else quiet.
 
-1. **One loud thing per screen.** A name, a word or a score. Everything else is quiet.
-2. **Things you can press look pressable.** Hard shadow plus outline means "button". The shadow closes on press.
-3. **Color is a role, not a decoration.** Components use roles such as `action` or `text-accent`, never hex values.
-4. **Never color alone.** Teams have letters; stats, success and errors have words.
-5. **Motion explains the game.** Entrances, presses and time running out. Nothing drifts in the background.
+`@tokens/design-tokens.json` is the source of every value. If this file disagrees with it, the token file wins.
 
-## What was kept, changed and dropped
+The home scene (stage, curtains, city), game mode artwork, sounds, haptics, Cast screens and icons are not designed yet. Do not derive them from the rules below.
 
-| Topic | In the app | Here | Why |
-| --- | --- | --- | --- |
-| Brand colors | Yellow, orange, mint, plum ink, cream | Kept | This is the identity |
-| Bangers, tilt, hard shadow | Signature look | Kept | Same |
-| Logo | Inline SVG path | Kept as `assets/logo.svg` | Uses `currentColor` |
-| Text on orange | White (2.3–3.1:1) | Ink (5.6:1) | Readability |
-| Orange, mint, red as text | Same value as fills (about 2–3:1 on cream) | Separate `text-*` roles | Every pair reaches 4.5:1 |
-| Dark theme shadows | Near-black on near-black | Each fill has its own darker `*-edge` | The signature depth survives at night |
-| Root font size | 12 breakpoints, 10px on most phones | Untouched, 16px base | Follows the user's text size |
-| Font sizes | About 24 | 8 | One role each |
-| Spacing | 20+ gap values | 7 steps on a 4px grid | Rhythm |
-| Tap targets | From about 23px | 48px minimum | Accuracy when passed around |
-| Glass, blurred orbs, particles, gradient text | Everywhere | Dropped | Tinted content, cost contrast, generic |
-| Button gradient | Yellow to amber | Flat | Print look |
-| Cyan, tertiary, accent colors | Near duplicates | Dropped | Four hues are enough |
+## Colors
 
-## Color
+Color is a role, not a decoration. Choose a role by meaning, through its `--mime-color-*` variable:
 
-In CSS every name is prefixed: `action` is `--mime-color-action`.
+- **`action`**: the main button, selection, first place and team A.
+- **`energy`**: second emphasis and team B.
+- **`success`, `danger`**: found and pass, confirm and remove.
+- **`text-accent`, `text-success`, `text-danger`**: the same meanings when the color is the text. Do not use a fill role as a text color; only the `text-*` roles are checked for contrast as text.
+- **`on-*`**: text on the matching fill. Text on orange is ink, not white, for readability.
+- **`outline`, `shadow`**: cards and badges.
+- **`outline-control`**: inputs and choices, where the border must be visible on every surface.
+- **`*-edge`**: the border and hard shadow of the matching filled block.
+- **`wave`**: elapsed time, rising behind the main text.
 
-| Role | Use |
+Keep text at 4.5:1 or more against its background, and focus rings and control outlines at 3:1 or more, in both themes.
+
+Never signal with color alone: teams also have letters; stats, success and errors also have words.
+
+In Tailwind apps, use the shadcn/ui names from the adapter and remove the app's own definitions of them. There, `primary` is `action`, `secondary` is `energy`, `destructive` is `danger`, and `accent` is the sunken surface, not `text-accent`.
+
+## Themes
+
+The frontmatter holds the light theme. The dark theme applies when `<html>` has `data-theme="dark"`, `class="dark"` or `class="ion-palette-dark"`. Roles missing from this table keep their light value.
+
+| Role | Dark |
 | --- | --- |
-| `action` | The main button, selection, first place, team A |
-| `energy` | Second emphasis, team B |
-| `success`, `danger` | Found and pass, confirm and remove |
-| `text-accent`, `text-success`, `text-danger` | The same meanings when the color is the text |
-| `outline`, `shadow` | Cards and badges |
-| `outline-control` | Inputs and choices; reaches 3:1 on every surface |
-| `*-edge` | Border and shadow of a filled block |
-| `wave` | Elapsed time; main text stays readable on it |
+| `bg` | `#1b1623` |
+| `surface` | `#2a2036` |
+| `surface-sunken` | `#0f0b16` |
+| `text` | `#fff7eb` |
+| `text-muted` | `#b7a8c3` |
+| `text-accent` | `#ff9a6b` |
+| `text-success` | `#5fd3ab` |
+| `text-danger` | `#ff8a96` |
+| `outline` | `#0f0b16` |
+| `outline-control` | `#8d7c9c` |
+| `shadow` | `#0f0b16` |
+| `focus` | `#f7c948` |
+| `action-edge` | `#8a5f14` |
+| `energy-edge` | `#7a2d10` |
+| `success-edge` | `#125440` |
+| `danger-edge` | `#6b1521` |
+| `wave` | `#a83c14` |
 
-## Type
+Give a filled block its own `*-edge`, not `shadow`: in the dark theme, that darker shade of the fill is what keeps the hard shadow visible.
 
-- **Bangers** is for names, words, scores, titles and buttons. Never for sentences.
-- **System font** is for everything else. It covers every language, respects the platform and costs nothing to load.
-- **Bangers is Latin only.** Russian, Arabic, Japanese, Korean and Chinese, six of the app's twelve
-  locales, fall back to the system font at weight 900. Letter spacing is removed where it
-  hurts, and the two largest sizes scale down (Russian 70%, CJK 85%). Set `lang` on translated content, and `dir="rtl"` for Arabic.
+## Typography
+
+- **Bangers** is for names, words, scores, titles and buttons, always uppercase. Never set sentences in it.
+- **The system font** is for everything else. It covers every language, respects the platform and costs nothing to load.
+
+Use only the named sizes, one role each. Two more sizes, `--mime-text-word` for the word to mime and `--mime-text-stage` for the next player's name, are fluid: they follow the width of `.mime-stage`, not of the device. Do not replace them with fixed sizes.
+
+Leave the root font size alone, so text follows the user's own size setting.
+
+Bangers is Latin only. Russian, Arabic, Japanese, Korean and Chinese fall back to the heaviest system font. Set `lang` on translated content so that letter spacing is removed for Arabic and CJK, and the fluid sizes shrink for Russian and CJK. Set `dir="rtl"` for Arabic.
 
 ## Layout
 
-- Setup screens are portrait and scroll. Stage screens (next player, word, timer) fill the screen and work in both orientations.
-- Stage text sizes follow the width of `.mime-stage`, not of the device.
-- Put the main button at the bottom centre, within thumb reach. Add safe-area insets in the app shell.
+- Setup screens are portrait and scroll.
+- Stage screens (next player, word, timer) fill the screen and work in both orientations.
+- Put the main button at the bottom centre, within thumb reach.
+- Add safe-area insets in the app shell, not in components.
+- Take every gap and padding from the spacing steps.
+- Make every tap target at least `--mime-size-tap` in both directions. The phone is used while being passed around.
+
+## Elevation & Depth
+
+Depth is print, not light: a hard, unblurred shadow offset down and to the right, with a thick outline. On a control, the two together mean "button", so anything pressable as a main action has both. On press, the block moves into its shadow and the shadow closes.
+
+## Shapes
+
+Use `control` for buttons and stickers, `card` for cards, and `pill` for badges, chips, fields, player rows and segmented choices.
+
+Buttons and value stickers are slightly tilted, through `--mime-tilt-button` and `--mime-tilt-sticker`. Plain and disabled buttons stay straight.
 
 ## Motion
 
-- `fast` for presses, `base` for state changes, `slow` for entrances. All use `ease-spring`.
-- Reduced motion collapses every animation to its end state.
+Motion explains the game: entrances, presses and time running out.
 
-## States
+- `fast` is for presses, `base` for state changes and `slow` for entrances.
+- With reduced motion, every animation collapses to its end state.
 
-Every list needs loading, empty and error content. Use `.mime-notice`: say what happened, then offer the next step.
+## Components
 
-## Not included yet
+Use the `mime-*` classes in `@dist/components.css` before building a new component. Keep product-specific UI in its app; it moves here once a second app needs it.
 
-Home scene (stage, curtains, city), game mode artwork, sounds, haptics, Cast screens and icons.
-The home scene is the strongest illustration in the app and deserves its own redraw.
+- **Buttons**: heights are minimums. Use a plain button for secondary and per-row actions.
+- **Fields and choices**: outline them with `outline-control`, not `outline`.
+- **Lists**: design the loading, empty and error content of every list with `.mime-notice`. Say what happened, then offer the next step.
+
+## Do's and Don'ts
+
+- Do prefix every public class and variable with `mime-`, so it cannot collide with app code.
+- Don't use raw color values in apps or components.
+- Don't use glass, blurred orbs, particles or gradient text. They tint content, cost contrast and look generic.
+- Don't put gradients on buttons. Flat fills keep the print look.
+- Don't add hues beyond yellow, orange, mint and red.
+- Don't let anything drift in the background.
