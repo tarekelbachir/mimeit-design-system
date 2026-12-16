@@ -1,0 +1,37 @@
+{
+  "name": "@mimeit/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mime It brand: design tokens, CSS components and adapters for Tailwind, Ionic, TypeScript and Unity.",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "DESIGN.md",
+    "tokens"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./base.css": "./dist/base.css",
+    "./components.css": "./dist/components.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./ionic.css": "./dist/ionic.css",
+    "./tokens.json": "./tokens/design-tokens.json",
+    "./logo.svg": "./dist/assets/logo.svg",
+    "./assets/*": "./dist/assets/*"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

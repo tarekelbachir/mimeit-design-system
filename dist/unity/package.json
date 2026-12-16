@@ -1,0 +1,7 @@
+{
+  "name": "com.mimeit.design",
+  "version": "0.1.0",
+  "displayName": "Mime It Design",
+  "description": "Mime It colors and measures for Unity, generated from the shared design tokens.",
+  "unity": "2022.3"
+}

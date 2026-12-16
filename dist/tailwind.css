@@ -1,0 +1,31 @@
+/* Generated from tokens/design-tokens.json. Do not edit. Import after "tailwindcss" and tokens.css. */
+@theme inline {
+  --color-background: var(--mime-color-bg);
+  --color-foreground: var(--mime-color-text);
+  --color-card: var(--mime-color-surface);
+  --color-card-foreground: var(--mime-color-text);
+  --color-popover: var(--mime-color-surface);
+  --color-popover-foreground: var(--mime-color-text);
+  --color-primary: var(--mime-color-action);
+  --color-primary-foreground: var(--mime-color-on-action);
+  --color-secondary: var(--mime-color-energy);
+  --color-secondary-foreground: var(--mime-color-on-energy);
+  --color-muted: var(--mime-color-surface-sunken);
+  --color-muted-foreground: var(--mime-color-text-muted);
+  --color-accent: var(--mime-color-surface-sunken);
+  --color-accent-foreground: var(--mime-color-text);
+  --color-destructive: var(--mime-color-danger);
+  --color-destructive-foreground: var(--mime-color-on-danger);
+  --color-success: var(--mime-color-success);
+  --color-success-foreground: var(--mime-color-on-success);
+  --color-border: var(--mime-color-outline-control);
+  --color-input: var(--mime-color-outline-control);
+  --color-ring: var(--mime-color-focus);
+  --color-text-accent: var(--mime-color-text-accent);
+  --color-text-success: var(--mime-color-text-success);
+  --color-text-danger: var(--mime-color-text-danger);
+  --font-sans: var(--mime-font-body);
+  --font-display: var(--mime-font-display);
+  --radius-md: var(--mime-radius-control);
+  --radius-lg: var(--mime-radius-card);
+}

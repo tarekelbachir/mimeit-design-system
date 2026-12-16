@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mime It design system</title>
+<style>
+/* @styles */
+/* Preview layout only */
+.page { max-width: 72rem; margin-inline: auto; padding: var(--mime-space-6) var(--mime-space-4) var(--mime-space-12); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mime-space-4); }
+.top svg { width: 9rem; height: 9rem; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--mime-space-3); }
+.controls .mime-segment { min-width: 14rem; }
+.page section { margin-top: var(--mime-space-12); }
+.page section > h2 { margin-bottom: var(--mime-space-6); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--mime-space-8); align-items: start; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mime-space-4); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mime-space-4); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--mime-space-4); }
+.swatch i { display: block; height: 4rem; border: 1px solid var(--mime-color-outline-control); border-radius: var(--mime-radius-control); }
+.swatch b, .swatch code { display: block; font-size: var(--mime-text-caption); }
+.mime-stage { min-height: 24rem; border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-card); }
+.type-row { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: var(--mime-space-4); }
+.bar { display: block; height: 1rem; background: var(--mime-color-energy); }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <!-- @logo -->
+    <div class="controls">
+      <fieldset class="mime-segment" style="min-inline-size:14rem"><legend hidden>Theme</legend>
+        <label><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </fieldset>
+      <fieldset class="mime-segment" style="min-inline-size:18rem"><legend hidden>Sample language</legend>
+        <label><input type="radio" name="lang" value="en" checked><span lang="en">EN</span></label>
+        <label><input type="radio" name="lang" value="ru"><span lang="ru">RU</span></label>
+        <label><input type="radio" name="lang" value="ar"><span lang="ar">AR</span></label>
+        <label><input type="radio" name="lang" value="ja"><span lang="ja">JA</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="mime-display mime-headline">On stage</h2>
+    <div class="grid" id="samples">
+      <div class="mime-stage">
+        <p class="mime-muted" data-t="round"></p>
+        <div class="mime-stage__center"><p data-t="up"></p><p class="mime-display mime-stage-name mime-enter">Emma</p></div>
+        <div class="mime-stage__actions"><button class="mime-button mime-button--large" data-t="start"></button></div>
+      </div>
+      <div class="mime-stage" id="turn">
+        <div class="mime-stage__wave"></div>
+        <p class="mime-display mime-headline" role="timer"><span id="seconds">60</span></p>
+        <div class="mime-stage__center"><p class="mime-display mime-word" data-t="word"></p><p class="mime-display mime-word--secondary" data-t="action"></p></div>
+        <div class="mime-stage__actions"><button class="mime-button mime-button--danger" data-t="pass"></button><button class="mime-button mime-button--success" data-t="found"></button></div>
+      </div>
+    </div>
+    <div class="mime-setting" style="max-width:24rem;margin-top:var(--mime-space-6)"><label for="time">Seconds left</label><input id="time" type="range" min="0" max="60" value="38"></div>
+  </section>
+
+  <section>
+    <h2 class="mime-display mime-headline">Setup and scores</h2>
+    <div class="grid">
+      <div class="stack">
+        <fieldset class="mime-segment"><legend hidden>Mode</legend>
+          <label><input type="radio" name="mode"><span>Individual</span></label>
+          <label><input type="radio" name="mode" checked><span>Teams</span></label>
+        </fieldset>
+        <article class="mime-card">
+          <header class="mime-card__header"><span class="mime-badge">A</span><h3 class="mime-display mime-title">Team 1</h3><span class="mime-chip">2 players</span></header>
+          <div class="mime-card__body">
+            <div class="mime-player"><button class="mime-player__name mime-display" aria-label="Rename Emma">Emma</button><button class="mime-plain-button" aria-label="Move Emma to team 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button><button class="mime-plain-button mime-plain-button--danger" aria-label="Remove Emma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            <div class="mime-player"><button class="mime-player__name mime-display" aria-label="Rename Lucas">Lucas</button><button class="mime-plain-button" aria-label="Move Lucas to team 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></button><button class="mime-plain-button mime-plain-button--danger" aria-label="Remove Lucas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            <div class="mime-field"><input aria-label="Player name" placeholder="Add a player"><button class="mime-plain-button">Add</button></div>
+          </div>
+        </article>
+      </div>
+      <article class="mime-card"><div class="mime-card__body">
+        <div class="mime-setting"><label for="rounds">Rounds</label><output class="mime-sticker mime-display" for="rounds">3</output><input id="rounds" type="range" min="1" max="7" value="3"></div>
+        <div class="mime-setting"><label for="duration">Seconds per turn</label><output class="mime-sticker mime-display" for="duration">90</output><input id="duration" type="range" min="50" max="200" step="5" value="90"></div>
+        <button class="mime-plain-button">Reset to defaults</button>
+      </div></article>
+      <ol class="mime-ranking">
+        <li class="mime-card mime-rank mime-rank--first"><span class="mime-badge">1</span><div><p class="mime-display mime-title">Emma</p><div class="mime-rank__stats"><span class="mime-chip mime-chip--mimed">4 mimed</span><span class="mime-chip mime-chip--guessed">3 guessed</span></div></div><span class="mime-display mime-headline">7</span></li>
+        <li class="mime-card mime-rank"><span class="mime-badge">2</span><div><p class="mime-display mime-title">Lucas</p><div class="mime-rank__stats"><span class="mime-chip mime-chip--mimed">2 mimed</span><span class="mime-chip mime-chip--guessed">3 guessed</span></div></div><span class="mime-display mime-headline">5</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mime-display mime-headline">Actions and states</h2>
+    <div class="grid">
+      <div class="row"><button class="mime-button">Next</button><button class="mime-button mime-button--energy">Shuffle</button><button class="mime-button mime-button--success">Found</button><button class="mime-button mime-button--danger">Pass</button><button class="mime-button" disabled>Next</button>
+        <button class="mime-icon-button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg></button><button class="mime-plain-button">Not now</button></div>
+      <div class="mime-card mime-notice" role="status"><p class="mime-display mime-title">Game modes didn't load</p><p class="mime-muted">Check your connection, then try again.</p><button class="mime-button">Try again</button></div>
+    </div>
+  </section>
+
+  <section><h2 class="mime-display mime-headline">Color roles</h2><div class="swatches" id="colors"></div></section>
+  <section><h2 class="mime-display mime-headline">Type</h2><div class="stack" id="type"></div></section>
+  <section><h2 class="mime-display mime-headline">Space</h2><div class="stack" id="space"></div></section>
+</main>
+<script>
+/* @tokens */
+const COPY = {
+  en: { round: 'Round 1 of 3', up: "You're up", start: 'Start', word: 'A musician', action: 'inflating a balloon', pass: 'Pass', found: 'Found' },
+  ru: { round: 'Раунд 1 из 3', up: 'Твой ход', start: 'Старт', word: 'Музыкант', action: 'надувает шарик', pass: 'Пропуск', found: 'Угадали' },
+  ar: { round: 'الجولة 1 من 3', up: 'حان دورك', start: 'ابدأ', word: 'موسيقي', action: 'ينفخ بالونًا', pass: 'تخطي', found: 'صحيح' },
+  ja: { round: 'ラウンド 1 / 3', up: 'あなたの番です', start: 'スタート', word: '音楽家', action: '風船をふくらませる', pass: 'パス', found: '正解' },
+};
+const $ = (selector) => document.querySelector(selector);
+const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
+
+function setLanguage(lang) {
+  const samples = $('#samples');
+  samples.lang = lang;
+  samples.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  samples.querySelectorAll('[data-t]').forEach((node) => { node.textContent = COPY[lang][node.dataset.t]; });
+}
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $('#colors').replaceChildren(...Object.entries(TOKENS[theme]).map(([name, hex]) => {
+    const chip = el('i'); chip.style.background = hex;
+    return el('div', { className: 'swatch' }, chip, el('b', { textContent: name }), el('code', { textContent: hex }));
+  }));
+}
+function setTime(left) { $('#seconds').textContent = left; $('#turn').style.setProperty('--mime-elapsed', 1 - left / 60); }
+
+for (const [name, value] of TOKENS.scales) {
+  if (name.startsWith('text-')) {
+    const sample = el('span', { textContent: 'Mime it', className: /caption|body|lead/.test(name) ? '' : 'mime-display' });
+    sample.style.fontSize = `var(--mime-${name})`;
+    $('#type').append(el('div', { className: 'type-row' }, el('code', { textContent: name }), sample));
+  }
+  if (name.startsWith('space-')) {
+    const bar = el('span', { className: 'bar' }); bar.style.width = value;
+    $('#space').append(el('div', { className: 'type-row' }, el('code', { textContent: name }), bar));
+  }
+}
+document.querySelectorAll('[name=theme]').forEach((input) => input.addEventListener('change', () => setTheme(input.value)));
+document.querySelectorAll('[name=lang]').forEach((input) => input.addEventListener('change', () => setLanguage(input.value)));
+document.querySelectorAll('output').forEach((output) => $(`#${output.htmlFor}`).addEventListener('input', (event) => { output.value = event.target.value; }));
+$('#time').addEventListener('input', (event) => setTime(event.target.value));
+setTheme('light'); setLanguage('en'); setTime(38);
+</script>
+</body>
+</html>

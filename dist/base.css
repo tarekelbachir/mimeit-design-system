@@ -1,0 +1,20 @@
+/* Optional page reset. Skip it in apps that already have one (Tailwind, Ionic). */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Never set a font-size on html: rem must follow the user's text size. */
+body {
+  margin: 0;
+  background: var(--mime-color-bg);
+  color: var(--mime-color-text);
+  font-family: var(--mime-font-body);
+  font-size: var(--mime-text-body);
+  line-height: 1.5;
+}
+
+
+h1, h2, h3, p, ol, ul { margin: 0; }
+
+:focus-visible {
+  outline: var(--mime-stroke-focus) solid var(--mime-color-focus);
+  outline-offset: var(--mime-stroke-focus);
+}

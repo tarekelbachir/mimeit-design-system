@@ -1,0 +1,91 @@
+/* Generated from tokens/design-tokens.json. Do not edit. */
+:root {
+  --mime-font-display: Bangers, system-ui, sans-serif;
+  --mime-font-body: system-ui, sans-serif;
+  --mime-text-caption: 0.8125rem;
+  --mime-text-body: 1rem;
+  --mime-text-lead: 1.125rem;
+  --mime-text-button: 1.5rem;
+  --mime-text-title: 1.75rem;
+  --mime-text-headline: 2.5rem;
+  --mime-text-word: clamp(2.5rem, 15cqi, 6rem);
+  --mime-text-stage: clamp(3.5rem, 22cqi, 9rem);
+  --mime-space-1: 0.25rem;
+  --mime-space-2: 0.5rem;
+  --mime-space-3: 0.75rem;
+  --mime-space-4: 1rem;
+  --mime-space-6: 1.5rem;
+  --mime-space-8: 2rem;
+  --mime-space-12: 3rem;
+  --mime-radius-control: 0.75rem;
+  --mime-radius-card: 1.25rem;
+  --mime-radius-pill: 999px;
+  --mime-stroke-line: 0.125rem;
+  --mime-stroke-focus: 0.1875rem;
+  --mime-punch-sm: 0.125rem;
+  --mime-punch-md: 0.25rem;
+  --mime-size-tap: 3rem;
+  --mime-size-tap-lg: 3.75rem;
+  --mime-tilt-button: -0.8deg;
+  --mime-tilt-sticker: -2deg;
+  --mime-motion-fast: 140ms;
+  --mime-motion-base: 240ms;
+  --mime-motion-slow: 420ms;
+  --mime-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --mime-color-bg: #fff6ea;
+  --mime-color-surface: #fffaf2;
+  --mime-color-surface-sunken: #ffe6c9;
+  --mime-color-text: #211626;
+  --mime-color-text-muted: #6a5b76;
+  --mime-color-text-accent: #a83c14;
+  --mime-color-text-success: #17694d;
+  --mime-color-text-danger: #b32a3a;
+  --mime-color-outline: #211626;
+  --mime-color-outline-control: #6a5b76;
+  --mime-color-shadow: #211626;
+  --mime-color-focus: #a83c14;
+  --mime-color-action: #f7c948;
+  --mime-color-on-action: #211626;
+  --mime-color-action-edge: #211626;
+  --mime-color-energy: #f2673a;
+  --mime-color-on-energy: #211626;
+  --mime-color-energy-edge: #211626;
+  --mime-color-success: #2dbf8e;
+  --mime-color-on-success: #211626;
+  --mime-color-success-edge: #211626;
+  --mime-color-danger: #c93344;
+  --mime-color-on-danger: #fff7eb;
+  --mime-color-danger-edge: #211626;
+  --mime-color-wave: #f2673a;
+}
+
+:root[data-theme='dark'], :root.dark, :root.ion-palette-dark {
+  --mime-color-bg: #1b1623;
+  --mime-color-surface: #2a2036;
+  --mime-color-surface-sunken: #0f0b16;
+  --mime-color-text: #fff7eb;
+  --mime-color-text-muted: #b7a8c3;
+  --mime-color-text-accent: #ff9a6b;
+  --mime-color-text-success: #5fd3ab;
+  --mime-color-text-danger: #ff8a96;
+  --mime-color-outline: #0f0b16;
+  --mime-color-outline-control: #8d7c9c;
+  --mime-color-shadow: #0f0b16;
+  --mime-color-focus: #f7c948;
+  --mime-color-action: #f7c948;
+  --mime-color-on-action: #211626;
+  --mime-color-action-edge: #8a5f14;
+  --mime-color-energy: #f2673a;
+  --mime-color-on-energy: #211626;
+  --mime-color-energy-edge: #7a2d10;
+  --mime-color-success: #2dbf8e;
+  --mime-color-on-success: #211626;
+  --mime-color-success-edge: #125440;
+  --mime-color-danger: #c93344;
+  --mime-color-on-danger: #fff7eb;
+  --mime-color-danger-edge: #6b1521;
+  --mime-color-wave: #a83c14;
+}
+
+:root { color-scheme: light; }
+:root[data-theme='dark'], :root.dark, :root.ion-palette-dark { color-scheme: dark; }

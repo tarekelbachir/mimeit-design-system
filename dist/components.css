@@ -1,0 +1,263 @@
+[class^='mime-'], [class*=' mime-'] { box-sizing: border-box; margin: 0; }
+
+.mime-button, .mime-icon-button, .mime-plain-button, .mime-player__name, .mime-field input { font: inherit; color: inherit; }
+
+/* Type */
+.mime-display {
+  font-family: var(--mime-font-display);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Tracking breaks joined Arabic letters and loosens CJK. */
+:lang(ar), :lang(ar) *, :lang(ja) .mime-display, :lang(ko) .mime-display, :lang(zh) .mime-display { letter-spacing: 0; }
+
+/* Fallback fonts are wider than Bangers, except Arabic: scale the two largest sizes. */
+:lang(ru) { --mime-script-scale: 0.7; }
+:lang(ja), :lang(ko), :lang(zh) { --mime-script-scale: 0.85; }
+
+.mime-title { font-size: var(--mime-text-title); }
+.mime-headline { font-size: var(--mime-text-headline); }
+.mime-stage-name { font-size: calc(var(--mime-text-stage) * var(--mime-script-scale, 1)); line-height: 1; }
+.mime-muted { color: var(--mime-color-text-muted); }
+
+/* Button: a tilted, printed block that gets pushed into its own shadow. */
+.mime-button, .mime-icon-button {
+  --mime-fill: var(--mime-color-action);
+  --mime-on-fill: var(--mime-color-on-action);
+  --mime-edge: var(--mime-color-action-edge);
+  --mime-depth: var(--mime-punch-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mime-space-2);
+  min-height: var(--mime-size-tap);
+  border: var(--mime-stroke-line) solid var(--mime-edge);
+  border-radius: var(--mime-radius-control);
+  background: var(--mime-fill);
+  color: var(--mime-on-fill);
+  box-shadow: var(--mime-depth) var(--mime-depth) 0 var(--mime-edge);
+  cursor: pointer;
+  transition: transform var(--mime-motion-fast) var(--mime-ease-spring), box-shadow var(--mime-motion-fast) var(--mime-ease-spring);
+}
+.mime-button {
+  padding: var(--mime-space-2) var(--mime-space-6);
+  font-family: var(--mime-font-display);
+  font-size: var(--mime-text-button);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: rotate(var(--mime-tilt-button));
+}
+.mime-icon-button { width: var(--mime-size-tap); padding: 0; }
+.mime-icon-button svg { width: 1.5rem; height: 1.5rem; }
+.mime-button--large { min-height: var(--mime-size-tap-lg); padding-inline: var(--mime-space-12); font-size: var(--mime-text-headline); }
+.mime-button--energy { --mime-fill: var(--mime-color-energy); --mime-on-fill: var(--mime-color-on-energy); --mime-edge: var(--mime-color-energy-edge); }
+.mime-button--success { --mime-fill: var(--mime-color-success); --mime-on-fill: var(--mime-color-on-success); --mime-edge: var(--mime-color-success-edge); }
+.mime-button--danger { --mime-fill: var(--mime-color-danger); --mime-on-fill: var(--mime-color-on-danger); --mime-edge: var(--mime-color-danger-edge); }
+.mime-button:active:not(:disabled), .mime-icon-button:active:not(:disabled) {
+  transform: translate(var(--mime-punch-sm), var(--mime-punch-sm));
+  --mime-depth: var(--mime-punch-sm);
+}
+.mime-button:disabled, .mime-icon-button:disabled {
+  --mime-fill: var(--mime-color-surface-sunken);
+  --mime-on-fill: var(--mime-color-text-muted);
+  --mime-edge: var(--mime-color-outline-control);
+  --mime-depth: 0rem;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Plain: secondary or per-row action. No tilt, no shadow, full tap area. */
+.mime-plain-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--mime-size-tap);
+  min-height: var(--mime-size-tap);
+  padding-inline: var(--mime-space-3);
+  border: 0;
+  border-radius: var(--mime-radius-control);
+  background: none;
+  color: var(--mime-color-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.mime-plain-button svg { width: 1.25rem; height: 1.25rem; }
+.mime-plain-button--danger { color: var(--mime-color-text-danger); }
+
+/* Card */
+.mime-card {
+  border: var(--mime-stroke-line) solid var(--mime-color-outline);
+  border-radius: var(--mime-radius-card);
+  background: var(--mime-color-surface);
+  box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow);
+}
+.mime-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--mime-space-3);
+  padding: var(--mime-space-3) var(--mime-space-4);
+  border-bottom: var(--mime-stroke-line) solid var(--mime-color-outline);
+}
+.mime-card__header > .mime-title { flex: 1; min-width: 0; }
+.mime-card__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mime-space-3); padding: var(--mime-space-4); }
+
+/* Badge and chip: never color alone, always a letter, icon or word. */
+.mime-badge, .mime-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mime-space-1);
+  border-radius: var(--mime-radius-pill);
+  font-size: var(--mime-text-caption);
+  font-weight: 800;
+}
+.mime-badge {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding-inline: var(--mime-space-2);
+  border: var(--mime-stroke-line) solid var(--mime-color-outline);
+  background: var(--mime-color-action);
+  color: var(--mime-color-on-action);
+}
+.mime-badge--b { background: var(--mime-color-energy); color: var(--mime-color-on-energy); }
+.mime-chip { padding: var(--mime-space-1) var(--mime-space-3); background: var(--mime-color-surface-sunken); color: var(--mime-color-text); }
+.mime-chip--mimed { color: var(--mime-color-text-accent); }
+.mime-chip--guessed { color: var(--mime-color-text-success); }
+
+/* Segmented choice, built on native radios. */
+.mime-segment {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: var(--mime-space-1);
+  border: var(--mime-stroke-line) solid var(--mime-color-outline-control);
+  border-radius: var(--mime-radius-pill);
+  background: var(--mime-color-surface);
+}
+.mime-segment label { position: relative; flex: 1; }
+.mime-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mime-segment span {
+  display: grid;
+  place-items: center;
+  min-height: var(--mime-size-tap);
+  border-radius: var(--mime-radius-pill);
+  font-weight: 700;
+  transition: background var(--mime-motion-base) var(--mime-ease-spring);
+}
+.mime-segment input:checked + span { background: var(--mime-color-action); color: var(--mime-color-on-action); }
+.mime-segment input:focus-visible + span { outline: var(--mime-stroke-focus) solid var(--mime-color-focus); outline-offset: var(--mime-stroke-focus); }
+
+/* Player row and the matching "add" field */
+.mime-player, .mime-field {
+  display: flex;
+  align-items: center;
+  gap: var(--mime-space-1);
+  min-height: var(--mime-size-tap-lg);
+  padding-inline: var(--mime-space-2);
+  border: var(--mime-stroke-line) solid var(--mime-color-outline-control);
+  border-radius: var(--mime-radius-pill);
+  background: var(--mime-color-surface);
+}
+.mime-player__name {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--mime-size-tap);
+  padding-inline: var(--mime-space-3);
+  border: 0;
+  border-radius: var(--mime-radius-pill);
+  background: none;
+  overflow: hidden;
+  font-size: var(--mime-text-button);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mime-field { background: var(--mime-color-surface-sunken); }
+.mime-field:focus-within { border-color: var(--mime-color-focus); outline: var(--mime-stroke-line) solid var(--mime-color-focus); }
+.mime-field input { flex: 1; min-width: 0; min-height: var(--mime-size-tap); padding-inline: var(--mime-space-3); border: 0; background: none; font-size: var(--mime-text-lead); }
+.mime-field input:focus { outline: none; }
+.mime-field input::placeholder { color: var(--mime-color-text-muted); opacity: 1; }
+
+/* Setting: label and slider, with the value as an oversized sticker. */
+.mime-setting { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--mime-space-2) var(--mime-space-4); }
+.mime-setting label { font-size: var(--mime-text-lead); font-weight: 700; }
+.mime-setting input { grid-column: 1 / -1; width: 100%; height: var(--mime-size-tap); margin: 0; accent-color: var(--mime-color-action); cursor: pointer; }
+.mime-sticker {
+  min-width: 4rem;
+  padding: var(--mime-space-1) var(--mime-space-3);
+  border: var(--mime-stroke-line) solid var(--mime-color-action-edge);
+  border-radius: var(--mime-radius-control);
+  background: var(--mime-color-action);
+  color: var(--mime-color-on-action);
+  box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge);
+  font-size: var(--mime-text-headline);
+  text-align: center;
+  transform: rotate(var(--mime-tilt-sticker));
+}
+
+/* Ranking */
+.mime-ranking { display: grid; gap: var(--mime-space-3); padding: 0; list-style: none; }
+.mime-rank { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-3); padding: var(--mime-space-3); }
+.mime-rank__stats { display: flex; flex-wrap: wrap; gap: var(--mime-space-2); margin-top: var(--mime-space-1); }
+.mime-rank--first { border-color: var(--mime-color-action-edge); background: var(--mime-color-action); color: var(--mime-color-on-action); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-action-edge); }
+
+/* Notice: empty, loading and error states share one shape. */
+.mime-notice { display: grid; justify-items: center; gap: var(--mime-space-3); padding: var(--mime-space-8) var(--mime-space-4); text-align: center; }
+
+/* Stage: full-screen, read from across the room. Time is the rising wave. */
+.mime-stage {
+  --mime-elapsed: 0;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: var(--mime-space-4);
+  overflow: hidden;
+  padding: var(--mime-space-6);
+  background: var(--mime-color-bg);
+  text-align: center;
+}
+.mime-stage__wave {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(calc(100% - var(--mime-elapsed) * 100%));
+  background: var(--mime-color-wave);
+  transition: transform var(--mime-motion-base) linear;
+}
+.mime-stage__wave::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 1rem;
+  background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 16'%3E%3Cpath d='M0 8Q20-8 40 8T80 8V16H0Z'/%3E%3C/svg%3E") 0 0 / 5rem 1rem repeat-x;
+}
+.mime-stage__center { display: grid; align-content: center; justify-items: center; gap: var(--mime-space-3); }
+.mime-stage__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mime-space-4); }
+.mime-word { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1)); }
+.mime-word--secondary { font-size: calc(var(--mime-text-word) * var(--mime-script-scale, 1) * 0.65); }
+.mime-enter { animation: mime-enter var(--mime-motion-slow) var(--mime-ease-spring) both; }
+@keyframes mime-enter { from { opacity: 0; transform: translateY(1.5rem) scale(0.94); } }
+
+[class^='mime-']:focus-visible, [class*=' mime-']:focus-visible {
+  outline: var(--mime-stroke-focus) solid var(--mime-color-focus);
+  outline-offset: var(--mime-stroke-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='mime-'], [class*=' mime-'], .mime-stage__wave, .mime-segment span {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

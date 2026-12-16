@@ -1,0 +1,9 @@
+/* Bangers ships one weight and only Latin glyphs. Declaring the full range stops
+   browsers from faking bold, while fallback scripts (Arabic, Cyrillic, CJK) get
+   a true 900 weight from the system font. */
+@font-face {
+  font-family: 'Bangers';
+  src: url('./assets/fonts/Bangers-Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
