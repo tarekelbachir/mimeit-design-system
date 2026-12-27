@@ -1,7 +1,7 @@
 # Countdown
 
-The five seconds before a turn: whose turn, the count, and a way out.
+5, 4, 3, 2, 1 on the closed curtain, between Start and the turn.
 
-- Markup: `<div class="mime-countdown" role="dialog">` with `mime-countdown__name`, `mime-countdown__number` (`aria-live="assertive"`, then "Go!"), a muted cue and `mime-countdown__actions`.
-- Cancel is `mime-button--paper`: the quiet partner of a main button. Start skips the wait.
-- Source: `apps/mobile/src/shared/ui/turn-countdown`.
+- Markup: `mime-call__count` in the same `mime-call` as `HandOver`; everything else on it is hidden, tokens included.
+- Each number pops in with `mime-ease-pop`. At zero the curtain opens and the turn starts.
+- Cancel is a plain button: it goes back to "You're up" without using the turn.

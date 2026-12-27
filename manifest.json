@@ -14,34 +14,38 @@
     "components/CastPrompt/README.md",
     "components/Chip/README.md",
     "components/Countdown/README.md",
+    "components/Curtain/README.md",
     "components/Field/README.md",
-    "components/GameMode/README.md",
     "components/GuessGrid/README.md",
-    "components/HomeScene/README.md",
-    "components/HomeSceneDepth/README.md",
+    "components/HandOver/README.md",
+    "components/HangingBoard/README.md",
     "components/IconButton/README.md",
     "components/LocaleMenu/README.md",
     "components/Notice/README.md",
-    "components/PageBar/README.md",
-    "components/PageHeader/README.md",
+    "components/OrientationCue/README.md",
     "components/PlainButton/README.md",
     "components/PlayerList/README.md",
     "components/PlayerRow/README.md",
+    "components/Podium/README.md",
+    "components/Poster/README.md",
+    "components/Programme/README.md",
+    "components/Puppet/README.md",
     "components/Ranking/README.md",
-    "components/RoundHeader/README.md",
     "components/Segment/README.md",
     "components/Select/README.md",
     "components/Setting/README.md",
     "components/SettingsRow/README.md",
+    "components/SouvenirCard/README.md",
     "components/Stage/README.md",
+    "components/Stamp/README.md",
+    "components/Stepper/README.md",
     "components/Switch/README.md",
-    "components/TeamCard/README.md",
-    "components/TeamRanking/README.md",
-    "components/TeamScore/README.md",
+    "components/Theatre/README.md",
+    "components/Ticket/README.md",
+    "components/Token/README.md",
     "components/TurnSummary/README.md",
     "components/TurnTimer/README.md",
     "components/TutorialStep/README.md",
-    "components/WinnerCard/README.md",
     "components/WordCard/README.md",
     "components/bundle.css",
     "fonts/Bangers-Regular.ttf",
@@ -72,7 +76,7 @@
     {
       "name": "CastPrompt",
       "group": "Setup",
-      "summary": "The step before a game that offers to cast it to a TV."
+      "summary": "The step before the game that offers a TV: a paper television stands on the stage with the mime inside."
     },
     {
       "name": "Chip",
@@ -82,7 +86,12 @@
     {
       "name": "Countdown",
       "group": "Game",
-      "summary": "The five seconds before a turn: whose turn, the count, and a way out."
+      "summary": "5, 4, 3, 2, 1 on the closed curtain, between Start and the turn."
+    },
+    {
+      "name": "Curtain",
+      "group": "Theatre",
+      "summary": "Two red cloths that close for every hand-over and creep in with the time during a turn: the threshold and the clock in one object."
     },
     {
       "name": "Field",
@@ -90,24 +99,19 @@
       "summary": "A pill-shaped text field with an inline action, used to add a player."
     },
     {
-      "name": "GameMode",
-      "group": "Setup",
-      "summary": "The sheet of a game mode: its illustration, name and pitch, the facts at a glance, the rules, and Play."
-    },
-    {
       "name": "GuessGrid",
       "group": "Game",
-      "summary": "In individual mode, the other players' names: tap the one who found it to give both players a point."
+      "summary": "The answer bar under the word: tap whoever found it. In teams, two buttons."
     },
     {
-      "name": "HomeScene",
-      "group": "Screens",
-      "summary": "The home screen: a paper theatre in three bands (the pelmet with the logo, the stage where a mime puppet acts, the apron with the tagline and Play)."
+      "name": "HandOver",
+      "group": "Game",
+      "summary": "\"You're up\": the curtain is closed, one name fills it, and the phone changes hands."
     },
     {
-      "name": "HomeSceneDepth",
-      "group": "Screens",
-      "summary": "The home screen of HomeScene with depth: the two city rows become paper planes at their own distance in three.js, and slide when the player moves the pointer o…"
+      "name": "HangingBoard",
+      "group": "Theatre",
+      "summary": "The title of a view, on a board hanging from two strings."
     },
     {
       "name": "IconButton",
@@ -125,14 +129,9 @@
       "summary": "The one shape for loading, empty and error states of a list."
     },
     {
-      "name": "PageBar",
-      "group": "Navigation",
-      "summary": "The row of square printed buttons at the top of every screen: back on the start side, settings, cast and rules on the end side."
-    },
-    {
-      "name": "PageHeader",
-      "group": "Navigation",
-      "summary": "The top of a setup screen: an eyebrow naming the step, the choice in Bangers, one sentence under it."
+      "name": "OrientationCue",
+      "group": "Theatre",
+      "summary": "A paper phone that turns, on the closed curtain: the cue that the app is about to change orientation."
     },
     {
       "name": "PlainButton",
@@ -142,7 +141,7 @@
     {
       "name": "PlayerList",
       "group": "Setup",
-      "summary": "The setup list: an \"add\" field whose placeholder is the call to action, then one row per player with the flag of the language their words come in."
+      "summary": "The cast list: one hanging sheet with every player, the field to add one, and the choice between one by one and teams."
     },
     {
       "name": "PlayerRow",
@@ -150,14 +149,29 @@
       "summary": "One player in the setup list: their name, then per-row actions."
     },
     {
-      "name": "Ranking",
-      "group": "Scores",
-      "summary": "The end-of-game score list."
+      "name": "Podium",
+      "group": "Results",
+      "summary": "The end of the game: three blocks on the boards, the winner in the middle with the mime on top."
     },
     {
-      "name": "RoundHeader",
-      "group": "Game",
-      "summary": "Where the game is: the round and the turn, and a progress bar over the whole game."
+      "name": "Poster",
+      "group": "Setup",
+      "summary": "A game mode as a playbill hanging over the street: a cut-out, a name, nothing else."
+    },
+    {
+      "name": "Programme",
+      "group": "Theatre",
+      "summary": "A sheet lowered on two strings in front of the stage: settings, rules, languages, ranking, evening, souvenir, shop and every question."
+    },
+    {
+      "name": "Puppet",
+      "group": "Theatre",
+      "summary": "The mime: a cut-paper puppet pinned at the joints, the only character of the app."
+    },
+    {
+      "name": "Ranking",
+      "group": "Results",
+      "summary": "The full list of scores, in the `Programme` after a game and for the evening."
     },
     {
       "name": "Segment",
@@ -177,7 +191,12 @@
     {
       "name": "SettingsRow",
       "group": "Settings",
-      "summary": "The settings list: section titles, then rows of icon, label with a one-line description, and the control."
+      "summary": "One line per setting, the same shape in the settings and in the game set-up."
+    },
+    {
+      "name": "SouvenirCard",
+      "group": "Results",
+      "summary": "A picture of the game to send: the logo, the winner, the scores."
     },
     {
       "name": "Stage",
@@ -185,49 +204,54 @@
       "summary": "The full-screen play surface, read from across the room: next player, the word to mime, and time as a rising wave."
     },
     {
+      "name": "Stamp",
+      "group": "Theatre",
+      "summary": "The words that burst onto the stage: what just happened, said once, at an angle."
+    },
+    {
+      "name": "Stepper",
+      "group": "Setup",
+      "summary": "A number of the game, changed in steps by two thumbs-sized buttons, with the value between them as a sticker."
+    },
+    {
       "name": "Switch",
       "group": "Inputs",
       "summary": "On/off settings, and the round checkbox for \"don't show again\"."
     },
     {
-      "name": "TeamCard",
-      "group": "Setup",
-      "summary": "Team setup: one card per team, a shuffle button between them, and an arrow on each player to move them across."
+      "name": "Theatre",
+      "group": "Theatre",
+      "summary": "The whole app as one paper stage, playable from the launch screen to the podium: the reference for every view, transition and layout."
     },
     {
-      "name": "TeamRanking",
-      "group": "Results",
-      "summary": "The final ranking by team: place, team, points, then each player with what they mimed."
-    },
-    {
-      "name": "TeamScore",
+      "name": "Ticket",
       "group": "Game",
-      "summary": "In team mode: the team's points, the passes left, and the two answers, pass or validate."
+      "summary": "One mime in the hand of cards the player chooses from: what to be, and what to do."
+    },
+    {
+      "name": "Token",
+      "group": "Theatre",
+      "summary": "A round paper prop hanging on one string: every secondary command of the stage, where a header would have been."
     },
     {
       "name": "TurnSummary",
       "group": "Game",
-      "summary": "The combinations of a turn: subject over action, each marked found, lost or not reached."
+      "summary": "The end of a turn, on the closed curtain: why it ended, whose it was, what it brought."
     },
     {
       "name": "TurnTimer",
       "group": "Game",
-      "summary": "Seconds left in the turn, in Bangers at the top centre of the play screen."
+      "summary": "The seconds left on a disc hanging in the middle, while the `Curtain` closes with the time."
     },
     {
       "name": "TutorialStep",
       "group": "Setup",
-      "summary": "One card of the rules tutorial: the step number, where you are, an illustration, a title and two or three short lines with the key words picked out."
-    },
-    {
-      "name": "WinnerCard",
-      "group": "Results",
-      "summary": "The top of the results: who won and with how many points, on a printed energy sheet."
+      "summary": "One rule at a time, on a card hanging over the mime, who acts it out."
     },
     {
       "name": "WordCard",
       "group": "Game",
-      "summary": "The part to mime, big, with its translation in the player's language, and the next part waiting smaller below."
+      "summary": "The word to mime, read at arm's length in a fraction of a second."
     }
   ],
   "assetGroups": [

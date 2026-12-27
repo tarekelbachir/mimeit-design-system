@@ -1,7 +1,8 @@
 # TutorialStep
 
-One card of the rules tutorial: the step number, where you are, an illustration, a title and two or three short lines with the key words picked out.
+One rule at a time, on a card hanging over the mime, who acts it out.
 
-- Markup: `<article class="mime-card mime-step-card">` with `mime-step-card__number`, a muted "Step n of 7", the illustration (`assets/Illustrations/slide-tp-1.png` … `slide-tp-7.png`), an `h3` and a `<p>` whose key words are `<strong>` (`text-accent`).
-- Cards stack and swipe sideways; the next one peeks behind.
-- Source: `apps/mobile/src/shared/ui/mechanism-rules-carousel`, `shared/modals/game-rules-tutorial-modal`.
+- Markup: `<article class="mime-card mime-lesson mime-strings">`: step count, title, one or two sentences, `mime-dots`. A `Puppet` pose stands below.
+- Shown before the first game of a mode, then only from the rules. Skip is always there, under Next.
+- The card stays in place from step to step: only its text and the pose change.
+- The text wins over the drawing: the seven illustrations of the former app (`assets/Illustrations/`) are no longer used in the app and stay available for the website.

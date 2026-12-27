@@ -26,6 +26,10 @@
   --mime-color-danger-edge: #1f2a44; /* Border and hard shadow of a `danger` block. */
   --mime-color-wave: #f07a50; /* Elapsed time: the wave rising behind the stage text (`.mime-stage__wave`). `mime-color-text` reads on it. */
   --mime-color-misprint: var(--mime-color-energy); /* Double-ink shadow behind Bangers headings, offset `mime-punch-ink`. Decoration only: the text itself carries the contrast. */
+  --mime-color-sky: #38b2a2; /* The sky of the stage (`.mime-set`), behind the paper town. Decoration: no text sits on it. */
+  --mime-color-floor: #efdfc4; /* The boards of the stage (`.mime-floor`). Play stands on it. Ground for `mime-color-text`. */
+  --mime-color-cloth: #f2b632; /* The backcloth that hides the town while someone mimes (`.mime-backcloth`). Cards lie on it, never text. */
+  --mime-color-cloth-ray: #f4c254; /* The rays printed on the backcloth, 9° wide: one step lighter than `mime-color-cloth`. */
 }
 [data-theme="dark"] {
   --mime-color-bg: #141b2d;
@@ -54,6 +58,10 @@
   --mime-color-danger-edge: #5e1626;
   --mime-color-wave: #a3401c;
   --mime-color-misprint: var(--mime-color-energy);
+  --mime-color-sky: #17564d;
+  --mime-color-floor: #1f2840;
+  --mime-color-cloth: #8a6416;
+  --mime-color-cloth-ray: #996f1a;
 }
 [data-theme="classic"] {
   --mime-color-bg: #fff6ea;
@@ -82,6 +90,10 @@
   --mime-color-danger-edge: #211626;
   --mime-color-wave: #f2673a;
   --mime-color-misprint: var(--mime-color-energy);
+  --mime-color-sky: #2dbf8e;
+  --mime-color-floor: #ffe6c9;
+  --mime-color-cloth: #f7c948;
+  --mime-color-cloth-ray: #f8d267;
 }
 [data-theme="classic-dark"] {
   --mime-color-bg: #1b1623;
@@ -110,6 +122,10 @@
   --mime-color-danger-edge: #6b1521;
   --mime-color-wave: #a83c14;
   --mime-color-misprint: var(--mime-color-energy);
+  --mime-color-sky: #125440;
+  --mime-color-floor: #2a2036;
+  --mime-color-cloth: #8a5f14;
+  --mime-color-cloth-ray: #996e1b;
 }
 :root {
   --mime-space-1: 0.25rem; /* Gap inside badges and chips; chip vertical padding. */
@@ -143,6 +159,8 @@
   --mime-motion-fast: 140ms; /* Presses. */
   --mime-motion-base: 240ms; /* State changes, the wave moving. */
   --mime-motion-slow: 420ms; /* Entrances (`.mime-enter`). */
+  --mime-motion-fly: 620ms; /* Anything lowered from the flies or pulled back up between two views. */
+  --mime-motion-scene: 900ms; /* The curtain opening or closing, and the logo travelling with it. */
   --mime-ease-spring: cubic-bezier(0.22, 1, 0.36, 1); /* Every Mime It transition and entrance. */
   --mime-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* Entrances of names, scores and stickers, and a button springing back after a press: a small overshoot. */
   --font-display: Bangers, system-ui, sans-serif;

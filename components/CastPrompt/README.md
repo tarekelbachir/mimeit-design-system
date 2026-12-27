@@ -1,8 +1,7 @@
 # CastPrompt
 
-The step before a game that offers to cast it to a TV.
+The step before the game that offers a TV: a paper television stands on the stage with the mime inside.
 
-- Markup: `<section class="mime-card mime-cast-prompt">` with a headline, a muted sentence, `<div class="mime-cast-prompt__stage">` holding the TV block, a connect `mime-button--paper` with the cast icon, the large Skip and a `mime-checkbox`.
-- The rings are static printed circles; nothing pulses.
-- Hidden for good when the box is ticked, or from Settings › Preferences › Show the Cast step.
-- Source: `apps/mobile/src/app/game-cast-prompt`.
+- Markup: `<div class="mime-tv"><div class="mime-tv__screen">` around a `Puppet`. Title on a `HangingBoard`, one sentence below it, Connect as the main button and Skip under it.
+- Connecting lists the devices in the `Programme`. Once connected, the screen shows the device's name and the cast token stays lit (`data-on`) on every view.
+- "Don't show this step again" is a `Switch` on the stage; the same setting is in Settings.

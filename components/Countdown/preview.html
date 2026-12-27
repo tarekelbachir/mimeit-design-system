@@ -1,15 +1,8 @@
-<!-- @dsCard group="Game" height=360 subtitle="static rendition of components.css" -->
+<!-- @dsCard group="Game" height=400 subtitle="the last seconds before the curtain" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Countdown</title></head>
 <body>
-<div style="padding:var(--mime-space-4)">
-<div class="mime-countdown" role="dialog" aria-label="Get ready">
-<h2 class="mime-countdown__name">Lucas</h2>
-<p class="mime-countdown__number" aria-live="assertive">5</p>
-<p class="mime-muted" style="margin:0">It's your turn!</p>
-<div class="mime-countdown__actions"><button class="mime-button mime-button--paper">Cancel</button><button class="mime-button">Start</button></div>
-</div>
-</div>
+<div class="mime-set" style="height:400px;--mime-drape:1"><div class="mime-floor"></div><div class="mime-curtain" style="--mime-curtain-layer:2"></div><div class="mime-valance"></div><div class="mime-call"><p class="mime-call__count mime-display" aria-live="assertive">3</p><button class="mime-plain-button">Cancel</button></div></div>
 </body>
 </html>

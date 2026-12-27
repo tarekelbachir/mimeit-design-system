@@ -354,88 +354,9 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 /* Eyebrow: small tracked label above a title. */
 .mime-eyebrow { margin: 0; font-family: var(--mime-font-body); font-size: var(--mime-text-caption); font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mime-color-text-accent); }
 
-/* Page bar: back on the start side, tools on the end side. */
-.mime-page-bar { display: flex; align-items: center; gap: var(--mime-space-3); }
-.mime-page-bar__end { display: flex; gap: var(--mime-space-3); margin-inline-start: auto; }
-
-/* Page header */
-.mime-page-header { display: grid; justify-items: center; gap: var(--mime-space-2); text-align: center; }
-.mime-page-header p:last-child { margin: 0; color: var(--mime-color-text-muted); max-width: 30rem; }
-
-/* Round header: round and turn, then a progress bar. */
-.mime-round-header { display: grid; gap: var(--mime-space-2); justify-items: center; }
-.mime-round-header__label { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-button); letter-spacing: 0.12em; text-transform: uppercase; }
-.mime-progress { width: 100%; height: 0.75rem; border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface-sunken); overflow: hidden; }
-.mime-progress__bar { display: block; height: 100%; width: var(--mime-progress, 0%); background: var(--mime-color-action); border-inline-end: var(--mime-stroke-line) solid var(--mime-color-outline); }
-
-/* Turn timer: seconds left, in Bangers. */
-.mime-timer { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-headline); line-height: 1; font-variant-numeric: tabular-nums; }
-.mime-timer small { font-size: 0.5em; }
-.mime-timer--critical { color: var(--mime-color-text-danger); }
-
-/* Word card: the part to mime, its translation, and the next part waiting. */
-.mime-part { display: grid; justify-items: center; gap: var(--mime-space-3); text-align: center; }
-.mime-part__main { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-word); line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; text-shadow: var(--mime-punch-ink) var(--mime-punch-ink) 0 var(--mime-color-misprint); }
-.mime-translation { display: inline-flex; align-items: center; gap: var(--mime-space-2); margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-title); text-transform: uppercase; letter-spacing: 0.04em; }
-.mime-part--next .mime-part__main, .mime-part--next .mime-translation { font-size: var(--mime-text-button); text-shadow: none; color: var(--mime-color-text-muted); }
-
-/* Guess grid: tap the name of who found it. */
-.mime-guess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--mime-space-4); }
-.mime-guess-grid .mime-button { width: 100%; }
-
-/* Team score: points so far and the passes left. */
-.mime-score-bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--mime-space-4); flex-wrap: wrap; }
-.mime-score-pill { display: inline-flex; align-items: baseline; gap: var(--mime-space-1); padding: var(--mime-space-1) var(--mime-space-3); border: var(--mime-stroke-line) solid var(--mime-color-outline-control); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface); color: var(--mime-color-text-success); font-family: var(--mime-font-display); font-size: var(--mime-text-title); }
-.mime-score-pill small { font-size: var(--mime-text-caption); }
-.mime-pass-tokens { display: flex; gap: var(--mime-space-2); padding: 0; margin: 0; list-style: none; }
-.mime-pass-tokens li { width: 1.25rem; height: 1.75rem; border: var(--mime-stroke-line) solid var(--mime-color-outline-control); border-radius: var(--mime-space-1); background: var(--mime-color-surface); }
-.mime-pass-tokens li[data-used] { background: var(--mime-color-danger); border-color: var(--mime-color-danger-edge); box-shadow: var(--mime-stroke-line) var(--mime-stroke-line) 0 var(--mime-color-danger-edge); }
-.mime-score-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mime-space-4); }
-.mime-score-actions .mime-button { width: 100%; }
-
-/* Paper button: the quiet partner of a main button (cancel). */
-.mime-button--paper { --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-outline); }
-
-/* Countdown before a turn. */
-.mime-countdown { display: grid; justify-items: center; gap: var(--mime-space-4); text-align: center; }
-.mime-countdown__name { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-headline); text-transform: uppercase; color: var(--mime-color-text-accent); }
-.mime-countdown__number { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-stage); line-height: 1; }
-.mime-countdown__actions { display: flex; gap: var(--mime-space-6); flex-wrap: wrap; justify-content: center; }
-
-/* Turn summary: what was mimed, found or lost. */
-.mime-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--mime-space-6) var(--mime-space-4); margin: 0; padding: 0; list-style: none; text-align: center; }
-.mime-summary li { display: grid; gap: var(--mime-space-1); }
-.mime-summary__subject { font-family: var(--mime-font-display); font-size: var(--mime-text-title); text-transform: uppercase; letter-spacing: 0.04em; }
-.mime-summary__action { font-family: var(--mime-font-display); font-size: var(--mime-text-lead); text-transform: uppercase; letter-spacing: 0.04em; color: var(--mime-color-text-muted); }
-.mime-summary [data-state] { display: inline-flex; align-items: center; justify-content: center; gap: var(--mime-space-1); }
-.mime-summary [data-state='found'] { color: var(--mime-color-text-success); }
-.mime-summary [data-state='lost'] { color: var(--mime-color-text-danger); }
-
-/* Winner card */
-.mime-winner { display: grid; gap: var(--mime-space-2); padding: var(--mime-space-6); border: var(--mime-stroke-line) solid var(--mime-color-energy-edge); border-radius: var(--mime-radius-card); background: var(--mime-color-energy); color: var(--mime-color-on-energy); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-energy-edge); }
-.mime-winner .mime-eyebrow { color: var(--mime-color-on-energy); }
-.mime-winner__name { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-headline); text-transform: uppercase; }
-.mime-winner__score { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-word); line-height: 1; }
-.mime-winner__score small { font-size: var(--mime-text-title); }
-
-/* Team ranking */
-.mime-team-rank { padding: 0; overflow: hidden; }
-.mime-team-rank__head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-3); padding: var(--mime-space-3) var(--mime-space-4); border-bottom: var(--mime-stroke-line) solid var(--mime-color-outline); }
-.mime-team-rank--first .mime-team-rank__head { background: var(--mime-color-action); color: var(--mime-color-on-action); }
-.mime-team-rank__points { font-family: var(--mime-font-display); font-size: var(--mime-text-title); text-align: end; line-height: 1; }
-.mime-team-rank__points small { display: block; font-family: var(--mime-font-body); font-size: var(--mime-text-caption); font-weight: 800; letter-spacing: 0.2em; }
-.mime-team-rank ol { margin: 0; padding: 0; list-style: none; }
-.mime-team-rank li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-3); padding: var(--mime-space-3) var(--mime-space-4); }
-.mime-team-rank li + li { border-top: var(--mime-stroke-line) dashed var(--mime-color-outline-control); }
-.mime-team-rank__place { font-family: var(--mime-font-display); color: var(--mime-color-text-muted); }
-.mime-team-rank__mimes { display: inline-flex; align-items: center; gap: var(--mime-space-1); color: var(--mime-color-text-accent); font-weight: 800; }
-
 /* Add-player field: the placeholder is the call to action. */
 .mime-field--add input { font-family: var(--mime-font-display); font-size: var(--mime-text-title); letter-spacing: 0.04em; text-transform: uppercase; }
 .mime-field--add input::placeholder { color: var(--mime-color-text-accent); opacity: 1; }
-
-/* Team card: a card whose header holds the team badge, name and count. */
-.mime-team-swap { display: flex; justify-content: center; }
 
 /* Segment with icons: the icon sits above the label. */
 .mime-segment span .mime-icon { width: 1.25rem; height: 1.25rem; }
@@ -458,49 +379,189 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 .mime-checkbox input:checked { background: var(--mime-color-action); border-color: var(--mime-color-action-edge); box-shadow: inset 0 0 0 var(--mime-space-1) var(--mime-color-surface); }
 .mime-checkbox input:focus-visible { outline: var(--mime-stroke-focus) solid var(--mime-color-focus); outline-offset: var(--mime-stroke-focus); }
 
-/* Settings */
-.mime-settings-section { display: grid; gap: var(--mime-space-2); }
-.mime-settings-section > h3 { margin: 0 0 var(--mime-space-2); font-family: var(--mime-font-body); font-size: var(--mime-text-button); font-weight: 800; text-transform: uppercase; }
-.mime-settings-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--mime-space-4); min-height: var(--mime-size-tap-lg); }
-.mime-settings-row > .mime-icon { color: var(--mime-color-text-accent); }
-.mime-settings-row p { margin: 0; }
-.mime-settings-row p + p { color: var(--mime-color-text-muted); font-size: var(--mime-text-caption); }
-.mime-settings-row input[type='range'] { width: 100%; accent-color: var(--mime-color-action); }
-
 /* Locale menu */
 .mime-locale-menu { display: grid; margin: 0; padding: var(--mime-space-2); list-style: none; border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-card); background: var(--mime-color-surface); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow); }
 .mime-locale-menu button { display: flex; align-items: center; gap: var(--mime-space-3); width: 100%; min-height: var(--mime-size-tap); padding: 0 var(--mime-space-3); border: 0; border-radius: var(--mime-radius-control); background: none; color: var(--mime-color-text); font: inherit; font-size: var(--mime-text-lead); text-align: start; cursor: pointer; }
 .mime-locale-menu button[aria-current='true'] { background: var(--mime-color-action); color: var(--mime-color-on-action); font-weight: 800; }
 
-/* Cast prompt */
-.mime-cast-prompt { display: grid; justify-items: center; gap: var(--mime-space-4); padding: var(--mime-space-6); text-align: center; }
-.mime-cast-prompt__stage { display: grid; place-items: center; width: 100%; aspect-ratio: 1; max-width: 18rem; border: var(--mime-stroke-line) dashed var(--mime-color-outline-control); border-radius: var(--mime-radius-card); background: repeating-radial-gradient(circle, var(--mime-color-surface) 0 2rem, var(--mime-color-surface-sunken) 2rem 2.25rem); }
-.mime-cast-prompt__tv { display: grid; place-items: center; width: 7rem; height: 5rem; border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-control); background: var(--mime-color-text); color: var(--mime-color-action); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow); }
-.mime-cast-prompt .mime-button { width: 100%; }
-
-/* Game mode: illustration, meta chips, info tiles, rules. */
-.mime-mode-hero { margin: 0; overflow: hidden; border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-card); background: var(--mime-color-surface); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-shadow); }
-.mime-mode-hero img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: var(--mime-stroke-line) solid var(--mime-color-outline); }
-.mime-mode-hero figcaption { display: grid; gap: var(--mime-space-3); padding: var(--mime-space-4); }
-.mime-mode-hero h2 { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-headline); line-height: 1; text-transform: uppercase; }
-.mime-mode-hero p { margin: 0; color: var(--mime-color-text-muted); }
-.mime-meta-chips { display: flex; flex-wrap: wrap; gap: var(--mime-space-2); margin: 0; padding: 0; list-style: none; }
-.mime-meta-chips li { display: inline-flex; align-items: center; gap: var(--mime-space-1); min-height: 2rem; padding: 0 var(--mime-space-3); border: var(--mime-stroke-line) solid var(--mime-color-outline-control); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface-sunken); font-size: var(--mime-text-caption); font-weight: 800; }
-.mime-info-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mime-space-3); }
-.mime-info-tile { display: grid; gap: var(--mime-space-1); padding: var(--mime-space-4); }
-.mime-info-tile .mime-eyebrow { display: inline-flex; align-items: center; gap: var(--mime-space-2); letter-spacing: 0.15em; color: var(--mime-color-text-muted); }
-.mime-info-tile strong { font-size: var(--mime-text-button); }
-.mime-rules ol { display: grid; gap: var(--mime-space-2); margin: 0; padding-inline-start: var(--mime-space-6); }
-.mime-rules li::marker { color: var(--mime-color-text-success); font-weight: 800; }
-
-/* Tutorial step card */
-.mime-step-card { display: grid; justify-items: center; gap: var(--mime-space-3); padding: var(--mime-space-6); text-align: center; }
-.mime-step-card__number { display: grid; place-items: center; width: 4rem; height: 4rem; border: var(--mime-stroke-line) solid var(--mime-color-energy-edge); border-radius: var(--mime-radius-pill); background: var(--mime-color-energy); color: var(--mime-color-on-energy); font-family: var(--mime-font-display); font-size: var(--mime-text-title); box-shadow: var(--mime-punch-md) var(--mime-punch-md) 0 var(--mime-color-energy-edge); }
-.mime-step-card img { width: 100%; max-width: 20rem; aspect-ratio: 3 / 2; object-fit: contain; }
-.mime-step-card h3 { margin: 0; font-family: var(--mime-font-display); font-size: var(--mime-text-title); text-transform: uppercase; color: var(--mime-color-text-accent); }
-.mime-step-card p { margin: 0; max-width: 24rem; }
-.mime-step-card strong { color: var(--mime-color-text-accent); }
-
 @media (prefers-reduced-motion: reduce) {
   .mime-switch, .mime-switch::after { transition: none; }
+}
+
+/* ===== Theatre: the Mime It app (prototype of 2026-12-27) =====
+   One stage for every view. Things hang from the flies or stand on the floor; the curtain is the threshold and the clock.
+   Ink and paper stay the same in both themes on anything that hangs, stands or is printed. */
+:root { --mime-ink: var(--mime-color-on-action); --mime-paper: var(--mime-color-on-danger); }
+
+/* Set: sky, floor, valance */
+.mime-set { position: relative; isolation: isolate; overflow: hidden; background: var(--mime-color-sky); }
+.mime-floor { position: absolute; z-index: -1; inset: auto 0 0; height: var(--mime-floor-height, 31%); border-top: 3px solid var(--mime-color-outline); background: repeating-conic-gradient(from 90deg at 50% -3rem, color-mix(in srgb, var(--mime-color-outline) 22%, transparent) 0deg 0.35deg, transparent 0.5deg 7.5deg) var(--mime-color-floor); }
+.mime-valance { position: absolute; z-index: 4; inset: 0 0 auto; height: 2.375rem; pointer-events: none; background: linear-gradient(var(--mime-color-energy) 0.6875rem, transparent 0), radial-gradient(ellipse 24px 21px at 24px 0, var(--mime-color-energy) calc(100% - 3.500px), var(--mime-ink) calc(100% - 3px) calc(100% - 0.500px), transparent 100%) 0 0.625rem / 48px 1.75rem repeat-x; }
+
+/* Curtain: --mime-drape is how much of its half each cloth covers. 1 closed, 0.13 home and results, 0.05 set-up; in a turn, the time gone. */
+.mime-curtain { position: absolute; z-index: var(--mime-curtain-layer, 3); inset: 0; pointer-events: none; }
+.mime-curtain::before, .mime-curtain::after { content: ''; position: absolute; top: 0; bottom: 0; width: calc(50.2% * var(--mime-drape, 1)); border: 3px solid var(--mime-ink); border-block: 0; background: repeating-linear-gradient(90deg, transparent 0 9%, color-mix(in srgb, var(--mime-ink) 28%, transparent) 9% 13%, transparent 13% 20%) var(--mime-color-danger); transition: width var(--mime-motion-scene) var(--mime-ease-spring); }
+.mime-curtain::before { left: 0; border-left: 0; } .mime-curtain::after { right: 0; border-right: 0; }
+.mime-curtain--clock::before, .mime-curtain--clock::after { transition: width 300ms linear; }
+.mime-backcloth { position: absolute; z-index: -1; inset: 0 0 calc(var(--mime-floor-height, 31%) - 0.25rem); overflow: hidden; border-bottom: 0.625rem solid var(--mime-ink); background: repeating-conic-gradient(from 0deg at 50% 56%, var(--mime-color-cloth-ray) 0deg 9deg, transparent 9deg 18deg) var(--mime-color-cloth); }
+
+/* On the closed curtain: loading, hand-over, countdown, end of turn */
+.mime-call { position: relative; z-index: 5; display: grid; align-content: center; justify-items: center; gap: var(--mime-space-4); min-height: 100%; padding: 3.5rem var(--mime-space-6) var(--mime-space-6); container-type: inline-size; color: var(--mime-paper); text-align: center; }
+.mime-call p, .mime-call h2 { margin: 0; }
+.mime-call .mime-title { text-shadow: none; }
+.mime-call__name { font-size: clamp(3rem, 15cqi, 8rem); line-height: 0.95; text-shadow: 0.05em 0.05em 0 var(--mime-ink); }
+.mime-call__count { font-size: clamp(8rem, 34cqi, 16rem); line-height: 0.9; text-shadow: 0.05em 0.05em 0 var(--mime-ink); }
+.mime-call__meta { font-weight: 700; }
+.mime-call .mime-plain-button { color: var(--mime-paper); text-decoration: underline; text-underline-offset: 0.25em; }
+.mime-progress { width: min(16rem, 60%); height: 0.75rem; overflow: hidden; border: 3px solid var(--mime-ink); border-radius: var(--mime-radius-pill); background: var(--mime-paper); }
+.mime-progress > i { display: block; width: var(--mime-progress, 0%); height: 100%; background: var(--mime-color-action); }
+
+/* Strings: whatever hangs shows how */
+.mime-strings { position: relative; }
+.mime-strings::before, .mime-strings::after { content: ''; position: absolute; bottom: 100%; width: 3px; height: 40rem; background: var(--mime-ink); pointer-events: none; }
+.mime-strings::before { left: 18%; } .mime-strings::after { right: 18%; }
+
+/* Token: a round paper prop on one string */
+.mime-hang { position: relative; display: inline-block; }
+.mime-hang::before { content: ''; position: absolute; bottom: calc(100% - 3px); left: calc(50% - 1.500px); width: 3px; height: 20rem; background: var(--mime-ink); }
+.mime-token { --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-shadow); --mime-depth: 0.25rem; --mime-press: 0.25rem; position: relative; border-radius: var(--mime-radius-pill); }
+.mime-token > img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.mime-token[data-on] { --mime-fill: var(--mime-color-success); --mime-on-fill: var(--mime-color-on-success); }
+.mime-token[aria-pressed='true'] { --mime-fill: var(--mime-color-danger); --mime-on-fill: var(--mime-color-on-danger); }
+.mime-token--word { width: auto; min-height: var(--mime-size-tap); padding-inline: var(--mime-space-4); font-family: var(--mime-font-body); font-size: var(--mime-text-body); font-weight: 800; letter-spacing: 0; text-transform: none; text-shadow: none; }
+
+/* Board: a hanging title, with an optional line below */
+.mime-board { display: inline-block; padding: 0.5rem 1.125rem; border-radius: var(--mime-radius-control); text-align: center; text-wrap: balance; }
+.mime-board :is(h1, h2, h3) { margin: 0; font-size: var(--mime-text-title); }
+.mime-board p { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+
+/* Puppet: the articulated mime. Poses are angles, see the Puppet guidelines. */
+.mime-puppet { display: block; overflow: visible; }
+.mime-puppet .light, .mime-paper-cut { fill: var(--mime-paper); stroke: var(--mime-ink); stroke-width: 3; stroke-linejoin: round; }
+.mime-puppet .dark, .mime-ink-cut { fill: var(--mime-ink); stroke: var(--mime-paper); stroke-width: 3; stroke-linejoin: round; }
+.mime-puppet .red, .mime-red-cut { fill: var(--mime-color-danger); stroke: var(--mime-ink); stroke-width: 3; stroke-linejoin: round; }
+.mime-puppet .stripe, .mime-stripe { stroke: var(--mime-ink); stroke-width: 7; }
+.mime-puppet .pin { fill: var(--mime-color-action); stroke: var(--mime-ink); stroke-width: 2; }
+.mime-puppet .joint { transition: transform var(--mime-motion-slow) var(--mime-ease-spring); }
+.mime-puppet .thing { fill: var(--mime-paper); stroke: var(--mime-ink); stroke-width: 4; stroke-dasharray: 11 7; stroke-linecap: round; stroke-linejoin: round; }
+.mime-puppet .thing--open { fill: none; } .mime-puppet .thing--rope { fill: none; stroke-width: 9; stroke-dasharray: 15 14; }
+[data-theme$='dark'] .mime-puppet :is(.thing--open, .thing--rope) { stroke: var(--mime-paper); }
+
+/* Poster: a game mode, hanging */
+.mime-poster { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 12rem; height: 15rem; padding: 0.5rem 0.5rem 0; font: inherit; color: var(--mime-color-text); cursor: pointer; transition: transform var(--mime-motion-base) var(--mime-ease-pop), background var(--mime-motion-fast); }
+.mime-poster__art { display: grid; place-items: center; min-height: 0; overflow: hidden; border: var(--mime-stroke-line) solid var(--mime-ink); border-radius: 0.875rem; background: var(--mime-tone, var(--mime-color-energy)); }
+.mime-poster__art svg { width: 78%; height: 78%; overflow: visible; }
+.mime-poster__art img { width: 100%; height: 100%; object-fit: cover; }
+.mime-poster__name { display: grid; place-items: center; min-height: 2.75rem; padding: 0.25rem; font-size: 1.25rem; text-align: center; }
+.mime-poster[aria-pressed='true'] { background: var(--mime-color-action); color: var(--mime-color-on-action); transform: translateY(0.75rem) rotate(-1.5deg); }
+
+/* Option: one line per setting, the same in the game set-up and in the settings */
+.mime-option { display: flex; align-items: center; gap: var(--mime-space-3); width: 100%; min-height: 3.5rem; margin: 0; padding: 0.25rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+label.mime-option, button.mime-option { cursor: pointer; }
+.mime-option > .mime-icon { color: var(--mime-color-text-accent); }
+.mime-option__text { flex: 1; min-width: 0; }
+.mime-option__label { display: block; font-size: var(--mime-text-lead); font-weight: 700; line-height: 1.25; hyphens: auto; }
+.mime-option__hint { display: block; color: var(--mime-color-text-muted); font-size: 0.875rem; line-height: 1.35; }
+.mime-option input[type='range'] { flex: 1; min-width: 0; height: var(--mime-size-tap); margin: 0; accent-color: var(--mime-color-action); }
+.mime-option output { min-width: 3.25rem; text-align: end; font-variant-numeric: tabular-nums; }
+.mime-stepper { flex: none; display: grid; grid-template-columns: auto 4.5rem auto; align-items: center; justify-items: center; gap: var(--mime-space-3); }
+.mime-stepper .mime-sticker { width: 100%; min-width: 0; font-size: 2rem; text-align: center; }
+.mime-stepper .mime-icon-button { --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-outline); }
+
+/* Tutorial and rules */
+.mime-lesson { display: grid; justify-items: center; gap: var(--mime-space-2); padding: var(--mime-space-4); text-align: center; }
+.mime-lesson :is(h2, h3) { margin: 0; } .mime-lesson p { margin: 0; font-size: var(--mime-text-lead); text-wrap: balance; }
+.mime-dots { display: flex; gap: var(--mime-space-2); margin: 0; padding: 0; list-style: none; }
+.mime-dots li { width: 0.75rem; height: 0.75rem; border: 2px solid var(--mime-color-outline-control); border-radius: var(--mime-radius-pill); }
+.mime-dots [aria-current] { background: var(--mime-color-action); }
+
+/* Cast step: a paper television */
+.mime-tv { position: relative; aspect-ratio: 1.45; padding: 0.875rem; border: 5px solid var(--mime-ink); border-radius: 1.5rem; background: var(--mime-color-energy); box-shadow: 0.5rem 0.5rem 0 var(--mime-color-shadow); }
+.mime-tv::after { content: ''; position: absolute; top: 100%; left: 33%; width: 34%; height: 1.25rem; border: 5px solid var(--mime-ink); border-top: 0; background: var(--mime-color-energy); }
+.mime-tv__screen { display: grid; grid-template-rows: 100%; place-items: end center; height: 100%; overflow: hidden; border: 4px solid var(--mime-ink); border-radius: 0.875rem; background: var(--mime-color-success); }
+.mime-tv__screen svg { height: 97%; }
+
+/* Clock: seconds left; the closing curtain says the same */
+.mime-clock { display: grid; place-items: center; width: 5.25rem; height: 5.25rem; margin: 0; border: 4px solid var(--mime-ink); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface); box-shadow: 0.25rem 0.25rem 0 var(--mime-color-shadow); color: var(--mime-color-text); font-family: var(--mime-font-display); font-size: 2.875rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.mime-clock[data-critical] { background: var(--mime-color-danger); color: var(--mime-color-on-danger); }
+
+/* Ticket: one mime to choose from the hand */
+.mime-tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); grid-auto-rows: 8.5rem; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.mime-ticket { position: relative; display: grid; align-content: center; justify-items: center; gap: 0.375rem; width: 100%; height: 100%; padding: 0.5rem; font: inherit; color: var(--mime-color-text); text-align: center; cursor: pointer; transition: transform var(--mime-motion-fast) var(--mime-ease-pop); }
+.mime-tickets li:nth-child(odd) .mime-ticket { rotate: -0.8deg; } .mime-tickets li:nth-child(even) .mime-ticket { rotate: 0.7deg; }
+.mime-ticket__main { font-size: 1.625rem; line-height: 1.02; text-transform: uppercase; text-wrap: balance; }
+.mime-ticket__more { font-size: 1.0625rem; line-height: 1.2; text-wrap: balance; }
+.mime-ticket .mime-icon { display: inline-block; width: 1.1em; height: 1.1em; margin-inline-end: 0.25em; vertical-align: -0.2em; }
+.mime-ticket:disabled { cursor: default; background: var(--mime-color-surface-sunken); color: var(--mime-color-text-muted); box-shadow: none; }
+.mime-ticket[data-done] > span:not(.mime-stamp) { opacity: 0.35; }
+
+/* Word card: the part to mime, as large as the card allows */
+.mime-word-card { position: relative; display: grid; align-content: center; justify-items: center; gap: 0.5rem; container-type: inline-size; padding: 1.5rem 1rem; text-align: center; }
+.mime-word-card__count { position: absolute; top: 0.75rem; inset-inline-end: 1rem; margin: 0; font-size: 1.375rem; }
+.mime-word-card__part { max-width: 100%; margin: 0; text-transform: uppercase; text-wrap: balance; font-size: clamp(1.125rem, 4.4cqi, 1.75rem); color: var(--mime-color-text-muted); }
+.mime-word-card__part[data-state='now'] { font-size: clamp(3rem, 17cqi, 11rem); line-height: 1; color: var(--mime-color-text); }
+.mime-word-card__part[data-state='found'] { color: var(--mime-color-text-success); font-size: clamp(1.25rem, 5cqi, 2rem); }
+.mime-word-card__part[data-state='lost'] { color: var(--mime-color-text-danger); font-size: clamp(1.25rem, 5cqi, 2rem); }
+.mime-word-card__part .mime-icon { display: inline-block; width: 1em; height: 1em; margin-inline-end: 0.25em; vertical-align: -0.12em; }
+.mime-word-card__other { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 700; }
+.mime-word-card__hint { margin: 0; color: var(--mime-color-text-muted); font-weight: 600; }
+
+/* Answers: who found it, or pass and found */
+.mime-answers { display: grid; justify-items: center; gap: 0.75rem; }
+.mime-answers__title { width: max-content; max-width: 100%; margin: 0; padding: 0.125rem 0.875rem; border-radius: 0.375rem; background: var(--mime-ink); color: var(--mime-paper); font-size: 1.25rem; rotate: -1deg; }
+.mime-answers__grid { display: flex; flex-wrap: wrap; gap: 0.875rem; width: 100%; }
+.mime-answers__grid .mime-button { flex: 1 1 9rem; min-width: 0; min-height: 3.75rem; padding-inline: 0.5rem; }
+.mime-answers__grid[data-team] { display: grid; grid-template-columns: 1fr 2fr; } .mime-answers__grid[data-team] .mime-button { min-height: 5rem; }
+.mime-button--paper { --mime-fill: var(--mime-paper); --mime-on-fill: var(--mime-ink); --mime-edge: var(--mime-color-shadow); }
+
+/* Stamps: ribbon, stamp, banner, +1 */
+.mime-ribbon { display: inline-block; max-width: 100%; margin: 0; padding: 0.25rem 0.875rem; border: var(--mime-stroke-line) solid var(--mime-ink); background: var(--mime-color-action); color: var(--mime-ink); font-size: 1.375rem; rotate: -2deg; }
+.mime-stamp { display: inline-block; padding: 0.125rem 0.75rem; border: 4px solid var(--mime-ink); border-radius: 0.5rem; background: var(--mime-color-success); color: var(--mime-color-on-success); font-size: 1.75rem; line-height: 1.2; rotate: -9deg; }
+.mime-stamp[data-tone='energy'] { background: var(--mime-color-energy); color: var(--mime-color-on-energy); }
+.mime-ticket .mime-stamp { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max-content; }
+.mime-banner { display: inline-block; overflow-wrap: normal; margin: 0; padding: 0.25rem 1.5rem; border: 4px solid var(--mime-ink); background: var(--mime-color-energy); color: var(--mime-color-on-energy); font-size: 2.75rem; line-height: 1.2; rotate: -3deg; box-shadow: 0.375rem 0.375rem 0 var(--mime-color-shadow); }
+.mime-gain { display: inline-block; overflow-wrap: normal; margin: 0; padding: 0.25rem 1.25rem; border: 4px solid var(--mime-ink); background: var(--mime-color-action); color: var(--mime-ink); font-size: 2.5rem; line-height: 1.2; rotate: 2deg; box-shadow: 0.25rem 0.25rem 0 var(--mime-ink); }
+.mime-plus { display: inline-block; color: var(--mime-color-action); font-size: 3.5rem; line-height: 1; -webkit-text-stroke: 8px var(--mime-ink); paint-order: stroke fill; }
+
+/* Podium */
+.mime-podium { --mime-step: 2.5rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 0; padding: 0; list-style: none; }
+.mime-podium li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.mime-podium li[data-rank='1'] { z-index: 1; }
+.mime-podium svg { height: 9.5rem; margin-bottom: -0.25rem; }
+.mime-podium__name { position: relative; z-index: 1; max-width: calc(100% + 0.75rem); margin: 0 0 -0.75rem; padding: 0.125rem 0.5rem; border: 3px solid var(--mime-ink); background: var(--mime-color-surface); color: var(--mime-color-text); font-size: 1.375rem; line-height: 1.1; text-align: center; rotate: -2deg; }
+.mime-podium__block { display: grid; justify-items: center; align-content: start; gap: 0.25rem; width: 100%; height: calc(var(--mime-step) * (6 - var(--mime-rank, 1) * 1.25)); min-height: 7.5rem; padding-top: 1.125rem; border: 4px solid var(--mime-ink); background: var(--mime-color-energy); color: var(--mime-ink); }
+.mime-podium [data-rank='1'] .mime-podium__block { background: var(--mime-color-action); }
+.mime-podium [data-rank='2'] .mime-podium__block { background: var(--mime-color-surface-sunken); color: var(--mime-color-text); }
+.mime-podium__block span { font-size: 3.5rem; line-height: 1; } .mime-podium__block p { margin: 0; font-weight: 800; }
+
+/* Medals: distinctions of a game */
+.mime-medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.mime-medals li { display: flex; align-items: center; gap: 0.75rem; } .mime-medals svg { flex: none; width: 2.5rem; } .mime-medals p { margin: 0; }
+.mime-medals strong { font-size: var(--mime-text-lead); }
+
+/* Souvenir card: always light, it leaves the app */
+.mime-souvenir { display: grid; align-content: space-between; justify-items: center; gap: 0.375rem; width: 17rem; aspect-ratio: 1; padding: 0.875rem; border: 4px solid var(--mime-ink); background: repeating-conic-gradient(from 0deg at 50% 45%, var(--mime-color-action) 0deg 9deg, color-mix(in srgb, var(--mime-color-action) 78%, var(--mime-paper)) 9deg 18deg); color: var(--mime-ink); text-align: center; }
+.mime-souvenir[data-shape='tall'] { width: 13rem; aspect-ratio: 9 / 15; }
+.mime-souvenir p { margin: 0; font-size: 1.5rem; line-height: 1; } .mime-souvenir ol { width: 100%; margin: 0; padding: 0; list-style: none; font-size: 0.8125rem; font-weight: 700; }
+.mime-souvenir li { display: flex; gap: 0.5rem; } .mime-souvenir li span:nth-child(2) { flex: 1; text-align: start; }
+
+/* Programme: every sheet one consults, lowered on two strings */
+.mime-programme { display: flex; flex-direction: column; width: min(100%, 34rem); max-height: 100%; padding: 0; overflow: visible; color: var(--mime-color-text); }
+.mime-programme--small { width: min(100%, 26rem); }
+.mime-programme__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--mime-space-3); padding: 0.75rem 0.75rem 0.5rem; padding-inline-start: 1.25rem; border-bottom: 3px solid var(--mime-color-outline); }
+.mime-programme__head h2 { margin: 0; }
+.mime-programme__head .mime-icon-button { flex: none; --mime-fill: var(--mime-color-surface); --mime-on-fill: var(--mime-color-text); --mime-edge: var(--mime-color-outline); }
+.mime-programme__body { flex: 1; min-height: 0; padding: 0.75rem 1.25rem 1.25rem; overflow: hidden auto; }
+.mime-programme__body > h3 { margin: 1.5rem 0 0.25rem; font-size: 1.5rem; } .mime-programme__body > h3:first-child { margin-top: 0.25rem; } .mime-programme__body > p { margin: 0.25rem 0 0.5rem; font-size: var(--mime-text-lead); }
+.mime-programme__foot { flex: none; display: flex; align-items: center; gap: var(--mime-space-3); padding: 0.75rem 1.25rem 1.25rem; border-top: 3px dashed var(--mime-color-outline-control); }
+.mime-programme__foot .mime-button { flex: 1; min-width: 0; }
+
+/* Orientation cue: a paper phone that turns, on the closed curtain */
+.mime-turn-phone { display: grid; place-items: center; width: 5.5rem; height: 9.5rem; border: 5px solid var(--mime-ink); border-radius: 1.125rem; background: var(--mime-paper); box-shadow: 0.375rem 0.375rem 0 var(--mime-ink); rotate: -90deg; animation: mime-turn-phone 620ms var(--mime-ease-spring) 250ms backwards; }
+.mime-turn-phone::before { content: ''; width: 72%; height: 78%; border: 4px solid var(--mime-ink); border-radius: 0.375rem; background: var(--mime-color-success); }
+@keyframes mime-turn-phone { from { rotate: 0deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mime-curtain::before, .mime-curtain::after, .mime-puppet .joint, .mime-poster, .mime-ticket { transition: none; }
+  .mime-turn-phone { animation: none; }
 }

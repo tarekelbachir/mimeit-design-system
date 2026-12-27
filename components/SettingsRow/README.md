@@ -1,7 +1,8 @@
 # SettingsRow
 
-The settings list: section titles, then rows of icon, label with a one-line description, and the control.
+One line per setting, the same shape in the settings and in the game set-up.
 
-- Markup: `<section class="mime-settings-section">` with an `<h3>` and `<div class="mime-settings-row">`: an icon (`text-accent`), a `<div>` with two `<p>` (label, muted description), then a `Switch`, a value or a slider. A choice of two or three uses `Segment` with icons.
-- Sections in the app: Appearance, Language, Preferences (Cast step, notifications, analytics, crash reporting, performance, privacy policy), Audio.
-- Source: `apps/mobile/src/shared/modals/settings-modal`.
+- Markup: `<label class="mime-option">` with an icon, `mime-option__text` (`mime-option__label`, `mime-option__hint`) and the control: a `Switch`, a `Stepper`, a range with its `<output>`, or an arrow for a line that opens another page of the programme.
+- The whole line is the target. The hint says what changes for the player, not what the option is called.
+- A choice between two looks (Light, Dark) is a `Segment` on its own line.
+- In the game set-up the icons are left out: there are at most seven lines and the values are what matters.

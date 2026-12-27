@@ -1,13 +1,10 @@
-<!-- @dsCard group="Game" height=110 subtitle="static rendition of components.css" -->
+<!-- @dsCard group="Game" height=300 subtitle="seconds on a disc; the curtain says the same" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>TurnTimer</title></head>
 <body>
 <div style="padding:var(--mime-space-4)">
-<div style="display:flex;gap:var(--mime-space-12);align-items:baseline">
-<p class="mime-timer" role="timer">61<small>s</small></p>
-<p class="mime-timer mime-timer--critical" role="timer">8<small>s</small></p>
-</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:var(--mime-space-4)"><div class="mime-set" style="height:250px;border-radius:var(--mime-radius-card);--mime-drape:0.25"><div class="mime-backcloth"></div><div class="mime-floor"></div><div class="mime-curtain mime-curtain--clock"></div><div class="mime-valance"></div><div style="position:absolute;z-index:5;top:1.75rem;left:50%;translate:-50% 0"><span class="mime-hang"><p class="mime-clock" role="timer" aria-label="45 seconds left">45</p></span></div></div><div class="mime-set" style="height:250px;border-radius:var(--mime-radius-card);--mime-drape:0.87"><div class="mime-backcloth"></div><div class="mime-floor"></div><div class="mime-curtain mime-curtain--clock"></div><div class="mime-valance"></div><div style="position:absolute;z-index:5;top:1.75rem;left:50%;translate:-50% 0"><span class="mime-hang"><p class="mime-clock" role="timer" aria-label="8 seconds left" data-critical>8</p></span></div></div></div>
 </div>
 </body>
 </html>

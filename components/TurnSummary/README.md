@@ -1,7 +1,7 @@
 # TurnSummary
 
-The combinations of a turn: subject over action, each marked found, lost or not reached.
+The end of a turn, on the closed curtain: why it ended, whose it was, what it brought.
 
-- Markup: `<ul class="mime-summary">`, one `<li>` per combination with `mime-summary__subject` and `mime-summary__action`. Add `data-state="found"` (check icon, `text-success`) or `data-state="lost"` (close icon, `text-danger`); no state means not reached.
-- The state always has its icon: colour never carries it alone.
-- Source: `apps/mobile/src/app/choose-combination`.
+- Markup: `mime-call` with `mime-call__name` ("Time's up!", "All guessed!", "Turn over"), the player or the team, a `mime-gain`, and one line of count.
+- It leaves by itself after about three seconds or on a tap, and the next `HandOver` follows behind the same curtain: the phone already shows nothing when it changes hands.
+- There is no list of the mimes any more: each card already said Found or Passed when it was played.

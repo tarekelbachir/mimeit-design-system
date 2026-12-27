@@ -1,11 +1,12 @@
-<!-- @dsCard group="Game" height=220 subtitle="static rendition of components.css" -->
+<!-- @dsCard group="Game" height=360 subtitle="who found it, or pass and found" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>GuessGrid</title></head>
 <body>
 <div style="padding:var(--mime-space-4)">
-<div class="mime-guess-grid">
-<button class="mime-button">Jerome</button><button class="mime-button">Lucas</button><button class="mime-button">Emma</button><button class="mime-button">Nora</button><button class="mime-button">Sami</button><button class="mime-button">Léa</button><button class="mime-button">Hugo</button>
+<div style="display:grid;gap:var(--mime-space-8)">
+<div class="mime-answers"><h3 class="mime-answers__title mime-display">Who found it?</h3><div class="mime-answers__grid"><button class="mime-button mime-button--paper">Emma</button><button class="mime-button mime-button--paper">Nora</button><button class="mime-button mime-button--paper">Hugo</button><button class="mime-button mime-button--energy">Pass · 2</button></div></div>
+<div class="mime-answers"><h3 class="mime-answers__title mime-display">Did your team find it?</h3><div class="mime-answers__grid" data-team><button class="mime-button mime-button--energy">Pass</button><button class="mime-button mime-button--success">Found</button></div></div>
 </div>
 </div>
 </body>
