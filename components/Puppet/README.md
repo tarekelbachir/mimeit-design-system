@@ -8,7 +8,7 @@ The mime: a cut-paper puppet pinned at the joints, the only character of the app
 - Tapping it on the home screen makes it mime the next thing.
 - Decorative: `aria-hidden="true"`. When its pose carries the meaning, the text says it as well.
 
-Angles in degrees, from the shoulder or the hip; each pair is upper part, then lower part. `lean` tilts the torso, `head` the head, `eyes` shifts the pupils in units.
+Angles are absolute, in degrees: 0 hangs straight down, 90 points left, -90 right, 180 up. Each pair is the upper part, then the lower part; the lower angle is not relative to the upper one, and the feet stay flat. `lean` tilts the torso, `head` the head, `eyes` shifts the pupils in units.
 
 | Pose | lean | head | eyes | left arm | right arm | left leg | right leg |
 | --- | --- | --- | --- | --- | --- | --- | --- |
