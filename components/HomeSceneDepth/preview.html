@@ -1,0 +1,435 @@
+<!-- @dsCard group="Screens" height=760 width=390 subtitle="Home with three.js depth: move the pointer" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mime It home scene</title>
+<!-- Home scene from prototypes/home-scene.html. Tokens, fonts, base and components come from this design system. -->
+<style>
+/* Scene colors reuse existing roles, so the artwork stays on the palette in both themes. */
+:root {
+  --ink: var(--mime-color-on-action);
+  --paper: var(--mime-color-on-danger);
+  --sky: var(--mime-color-success);
+  --flat-back: var(--mime-color-surface-sunken);
+  --flat-front: var(--mime-color-surface);
+  --pane: var(--mime-color-energy);
+  --floor: var(--mime-color-surface-sunken);
+  --line: var(--mime-color-outline);
+  --scene-time: calc(var(--mime-motion-slow) * 2);
+}
+:root[data-theme='dark'] {
+  --sky: var(--mime-color-success-edge);
+  --pane: var(--mime-color-action);
+  --floor: var(--mime-color-surface);
+}
+
+body { overflow-x: hidden; }
+.home { position: relative; display: grid; grid-template-rows: auto minmax(13rem, 1fr) auto; min-height: 100dvh; overflow: hidden; }
+
+/* Pelmet: the printed front of the theatre. */
+.pelmet {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: var(--mime-size-tap) minmax(0, 1fr) var(--mime-size-tap);
+  justify-items: center;
+  align-items: start;
+  gap: var(--mime-space-2);
+  padding: calc(env(safe-area-inset-top) + var(--mime-space-3)) var(--mime-space-3) 0;
+  background: var(--mime-color-energy);
+  color: var(--mime-color-on-energy);
+}
+.pelmet__side { display: grid; gap: var(--mime-space-1); }
+.pelmet .mime-plain-button { padding: 0; color: inherit; }
+.pelmet .mime-plain-button svg { width: 1.625rem; height: 1.625rem; }
+.pelmet .mime-plain-button:focus-visible { outline-color: var(--mime-color-on-energy); outline-offset: -0.25rem; }
+.logo { display: block; width: min(100%, 17rem, 34dvh); height: auto; }
+.scallops { position: absolute; top: calc(100% - 1px); left: 50%; width: 3840px; height: 40px; margin-left: -1920px; filter: drop-shadow(0 4px 0 var(--ink)); pointer-events: none; }
+
+/* Stage */
+.stage { position: relative; z-index: 1; overflow: hidden; background: var(--sky); }
+.set { position: absolute; left: 50%; bottom: 0; height: min(100%, 118vw); aspect-ratio: 6 / 5; transform: translateX(-50%); overflow: visible; }
+.set .cut { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.set .back { fill: var(--flat-back); }
+.set .front { fill: var(--flat-front); }
+.set .pane { fill: var(--pane); }
+.disc { transition: transform var(--scene-time) var(--mime-ease-spring); }
+.disc--moon, [data-theme='dark'] .disc--sun { transform: translateY(-640px); }
+[data-theme='dark'] .disc--moon { transform: none; }
+
+/* Puppet */
+.joint { transition: transform var(--mime-motion-slow) var(--mime-ease-spring); }
+.light { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.dark { fill: var(--ink); stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.red { fill: var(--mime-color-danger); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.stripe { stroke: var(--ink); stroke-width: 7; }
+.pin { fill: var(--mime-color-action); stroke: var(--ink); stroke-width: 2; }
+.thing { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 11 7; stroke-linecap: round; stroke-linejoin: round; }
+.thing--open { fill: none; }
+.thing--rope { fill: none; stroke-width: 9; stroke-dasharray: 15 14; }
+.object { opacity: 0; transform: scale(0.9); transform-box: fill-box; transform-origin: center; transition: opacity var(--mime-motion-fast) linear, transform var(--mime-motion-base) var(--mime-ease-spring); }
+.object.is-shown { opacity: 1; transform: none; }
+.ask { transform-box: fill-box; transform-origin: center; transition: transform var(--mime-motion-base) var(--mime-ease-spring); }
+[data-revealed] .ask { transform: scale(0); }
+.act {
+  position: absolute; left: 50%; bottom: 4%; z-index: 1;
+  width: min(62%, 24rem); height: 78%;
+  transform: translateX(-50%);
+  border: 0; border-radius: var(--mime-radius-card); background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.act:focus-visible { outline-color: var(--ink); }
+
+/* Curtains stretch from their rail, so folds open out as they close. */
+.curtain { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; width: 50.5%; height: 100%; overflow: visible; pointer-events: none; }
+.curtain--right { left: auto; right: 0; transform: scaleX(-1); }
+.curtain g { transition: transform var(--scene-time) var(--mime-ease-spring); transform: scaleX(0.21); }
+.curtain path { vector-effect: non-scaling-stroke; }
+.cloth { fill: var(--mime-color-danger); stroke: var(--ink); stroke-width: 3; }
+.fold { fill: var(--ink); opacity: 0.28; }
+[data-curtain='closed'] .curtain g { transform: scaleX(1); }
+
+[data-theme='dark'] .to-dark, :root:not([data-theme='dark']) .to-light { display: none; }
+.next {
+  position: absolute; inset: 0; z-index: 3;
+  display: grid; align-content: center; justify-items: center; gap: var(--mime-space-6);
+  padding: var(--mime-space-12) var(--mime-space-6) var(--mime-space-6);
+  color: var(--mime-color-on-danger); text-align: center;
+  visibility: hidden; opacity: 0;
+}
+[data-next] .next { visibility: visible; opacity: 1; transition: opacity var(--mime-motion-base) linear var(--mime-motion-slow); }
+[dir='rtl'] .next svg { transform: scaleX(-1); }
+
+/* Apron */
+.apron {
+  position: relative; z-index: 2;
+  display: grid; justify-items: center; align-content: center; gap: var(--mime-space-4);
+  padding: calc(var(--mime-space-6) + 1rem) var(--mime-space-4) calc(env(safe-area-inset-bottom) + var(--mime-space-8));
+  background: var(--mime-color-bg); text-align: center;
+}
+.apron::before { content: ''; position: absolute; inset: 0 0 auto; height: 1rem; border-block: 3px solid var(--line); background: var(--floor); }
+[data-next] .apron > * { visibility: hidden; }
+
+/* Menus */
+.menu { position: fixed; inset: auto; margin: 0; color: var(--mime-color-text); }
+.menu--languages { top: calc(env(safe-area-inset-top) + var(--mime-space-3) + var(--mime-size-tap)); inset-inline-start: var(--mime-space-3); max-height: calc(100dvh - 6rem); padding: var(--mime-space-2); overflow-y: auto; }
+.menu--languages button { display: flex; justify-content: flex-start; width: 100%; }
+.menu--languages [aria-pressed='true'] { background: var(--mime-color-action); color: var(--mime-color-on-action); }
+.menu--note { inset: 0; width: min(100% - 2rem, 22rem); height: fit-content; margin: auto; }
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .pelmet__side { grid-auto-flow: column; }
+  .pelmet { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .logo { width: 6.5rem; }
+  .home { grid-template-rows: auto minmax(10rem, 1fr) auto; }
+  .apron { grid-auto-flow: column; justify-content: center; align-items: center; gap: var(--mime-space-8); padding-block: calc(var(--mime-space-3) + 1rem) calc(env(safe-area-inset-bottom) + var(--mime-space-3)); }
+}
+@media (orientation: portrait) and (max-height: 40rem) {
+  .home { grid-template-rows: auto minmax(11rem, 1fr) auto; }
+  .logo { width: min(100%, 10rem); }
+  .apron { gap: var(--mime-space-3); padding-block: calc(var(--mime-space-3) + 1rem) calc(env(safe-area-inset-bottom) + var(--mime-space-4)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home *, .home { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+</style>
+<style>
+/* Depth: the city rows are drawn by three.js; the SVG copies hide once they are ready. */
+.depth{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.has-depth .set .back,.has-depth .set .front,.has-depth .set .pane{visibility:hidden}
+</style>
+</head>
+<body>
+<main class="home" id="home" data-curtain="closed">
+  <header class="pelmet">
+    <div class="pelmet__side">
+      <button class="mime-plain-button" id="language" popovertarget="languages" aria-label="Language"><span id="code">EN</span></button>
+      <button class="mime-plain-button" id="theme" aria-label="Theme"><svg class="to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.200 11.200L19 19M5 19l1.4-1.4M17.600 6.400 19 5"/></svg><svg class="to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+    </div>
+    <h1 style="display:contents"><svg class="logo" viewBox="70 222 884 582" role="img" aria-label="Mime It"><path fill="currentColor" d="m78 385l46-108 24-38 16-11h4l11 13 14 3 10 15 5 10-1 34 7 6 38-17 35-31 16-25 24 5 12 13 12 29h-5l-11 94-18 47-24 10-13-21v-35l11-46-43 27-37 14-33-4-24-28-34 83-14 17-17-5-11-35zm868-94l-21 16-69 16 1 9 45-1 16 15 1 10-29 17h-44l-13 24 25 2 55-10 19 20-11 17-45 13-53 1-22-12-8-30 1-14 24-48-11-35 6-9 101-24h16l16 13v4 4zm-263 506l-10-9-7-25 19-19 29 9 3 9-6 24-16 11zm-89-533l28 18 9 17v29l7 4 26-11 48-51 18 5 10 10 11 25h-5l-10 83-15 36-19 7-9-11-2-36 9-33-4-5-32 23-36 12-24-5-18-22-33 78-17 5-12-23v-31l39-87 19-29zm-144 2l19 45-19 66 1 52-12 11h-17l-15-42 17-101 6-18zm-27 317l50 2 25 21-1 11-10 5-50 7-19 77-14 31 17 3 20 17-5 18-42 11-18-3-58 10-11-19 2-24 44-5 38-102 2-12-23 5-16-5-10-29 4-11zm213 35l31 1 15 16 1 13-17 9-60 5-37 87-3 18 11 10v10l-10 9-26-9-9-25 4-30 26-63-50 1-13-23 4-17z"/></svg></h1>
+    <div class="pelmet__side">
+      <button class="mime-plain-button" data-note="SETTINGS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button>
+      <button class="mime-plain-button" data-note="RULES"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C9.5 4.5 6 4.500 3 5v14c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500Zm0 0v14"/></svg></button>
+    </div>
+    <svg class="scallops" aria-hidden="true"><defs><pattern id="scallop" width="64" height="40" patternUnits="userSpaceOnUse"><path d="M0 0V6A32 28 0 0 0 64 6V0Z" fill="var(--mime-color-energy)"/><path d="M0 6A32 28 0 0 0 64 6" fill="none" stroke="var(--ink)" stroke-width="3"/></pattern></defs><rect width="3840" height="40" fill="url(#scallop)"/></svg>
+  </header>
+
+  <section class="stage">
+    <svg class="set" viewBox="0 0 600 500" aria-hidden="true">
+      <defs>
+        <clipPath id="shirt"><path d="M-38-104Q0-116 38-104L27 6Q0 12-27 6Z"/></clipPath>
+        <clipPath id="sleeve"><rect x="-12" y="-12" width="24" height="76" rx="12"/></clipPath>
+        <g id="arm"><rect class="light" x="-12" y="-12" width="24" height="76" rx="12"/><g clip-path="url(#sleeve)"><path class="stripe" d="M-14 8H14M-14 24H14M-14 40H14M-14 56H14"/></g><rect x="-12" y="-12" width="24" height="76" rx="12" fill="none" stroke="var(--ink)" stroke-width="3"/></g>
+      </defs>
+      <path class="cut back" d="M-1300 452V222L-1291.68 194H-1256.32L-1248 222V452Z"/><path class="cut back" d="M-1250 452V242L-1222 202L-1194 242V452Z"/><path class="cut back" d="M-1196 452V207H-1162.4V195H-1148.4V207H-1140V452Z"/><path class="cut back" d="M-1142 452V176H-1110.2V164H-1096.95V176H-1089V452Z"/><path class="cut back" d="M-1091 452V252L-1076.92 224H-1017.08L-1003 252V452Z"/><path class="cut back" d="M-1005 452V214L-994.6 186H-950.4L-940 214V452Z"/><path class="cut back" d="M-942 452V238H-888V226H-865.5V238H-852V452Z"/><path class="cut back" d="M-854 452V212H-839.2V196H-827.36V212H-780V452Z"/><path class="cut back" d="M-782 452V191H-750.2V179H-736.95V191H-729V452Z"/><path class="cut back" d="M-731 452V208H-684.8V196H-665.55V208H-654V452Z"/><path class="cut back" d="M-656 452V243L-626.5 203L-597 243V452Z"/><path class="cut back" d="M-599 452V229H-544.4V217H-521.65V229H-508V452Z"/><path class="cut back" d="M-510 452V231H-469.2V219H-452.2V231H-442V452Z"/><path class="cut back" d="M-444 452V200H-426.4V184H-412.32V200H-356V452Z"/><path class="cut back" d="M-358 452V191H-344.2V175H-333.16V191H-289V452Z"/><path class="cut back" d="M-291 452V256H-237V244H-214.5V256H-201V452Z"/><path class="cut back" d="M-203 452V253H-171.8V241H-158.8V253H-151V452Z"/><path class="cut back" d="M-153 452V180L-121 140L-89 180V452Z"/><path class="cut back" d="M-91 452V181H-78.4V165H-68.32V181H-28V452Z"/><path class="cut back" d="M-30 452V259L1.5 219L33 259V452Z"/><path class="cut back" d="M31 452V233H45V217H56.2V233H101V452Z"/><path class="cut back" d="M99 452V183L146 143L193 183V452Z"/><path class="cut back" d="M191 452V192H203V176H212.6V192H251V452Z"/><path class="cut back" d="M249 452V209H292.2V197H310.2V209H321V452Z"/><path class="cut back" d="M319 452V186L331.48 158H384.52L397 186V452Z"/><path class="cut back" d="M395 452V211L422.5 171L450 211V452Z"/><path class="cut back" d="M448 452V246H481.6V234H495.6V246H504V452Z"/><path class="cut back" d="M502 452V199H559V187H582.75V199H597V452Z"/><path class="cut back" d="M595 452V175H641.8V163H661.3V175H673V452Z"/><path class="cut back" d="M671 452V236L715.5 196L760 236V452Z"/><path class="cut back" d="M758 452V202L803 162L848 202V452Z"/><path class="cut back" d="M846 452V251L858.64 223H912.36L925 251V452Z"/><path class="cut back" d="M923 452V223H935V207H944.6V223H983V452Z"/><path class="cut back" d="M981 452V185H1013.4V173H1026.9V185H1035V452Z"/><path class="cut back" d="M1033 452V187L1066.5 147L1100 187V452Z"/><path class="cut back" d="M1098 452V202H1150.8V190H1172.8V202H1186V452Z"/><path class="cut back" d="M1184 452V180L1197.44 152H1254.56L1268 180V452Z"/><path class="cut back" d="M1266 452V193H1280.2V177H1291.56V193H1337V452Z"/><path class="cut back" d="M1335 452V232L1344.76 204H1386.24L1396 232V452Z"/><path class="cut back" d="M1394 452V249L1421 209L1448 249V452Z"/><path class="cut back" d="M1446 452V252L1474.5 212L1503 252V452Z"/><path class="cut back" d="M1501 452V180L1509.96 152H1548.04L1557 180V452Z"/><path class="cut back" d="M1555 452V179L1563.8 151H1601.2L1610 179V452Z"/><path class="cut back" d="M1608 452V191H1656.6V179H1676.85V191H1689V452Z"/><path class="cut back" d="M1687 452V230H1726.6V218H1743.1V230H1753V452Z"/><path class="cut back" d="M1751 452V230L1763.48 202H1816.52L1829 230V452Z"/><path class="cut back" d="M1827 452V256L1862 216L1897 256V452Z"/><path class="cut back" d="M1895 452V175L1922.5 135L1950 175V452Z"/><path class="pane" d="M-1288 238h9v13h-9ZM-1288 322h9v13h-9ZM-1268 322h9v13h-9ZM-1268 350h9v13h-9ZM-1218 286h9v13h-9ZM-1238 342h9v13h-9ZM-1218 342h9v13h-9ZM-1238 398h9v13h-9ZM-1184 251h9v13h-9ZM-1184 307h9v13h-9ZM-1164 307h9v13h-9ZM-1184 419h9v13h-9ZM-1130 220h9v13h-9ZM-1110 388h9v13h-9ZM-1130 416h9v13h-9ZM-1110 416h9v13h-9ZM-1079 296h9v13h-9ZM-1039 296h9v13h-9ZM-1079 352h9v13h-9ZM-973 258h9v13h-9ZM-993 286h9v13h-9ZM-973 314h9v13h-9ZM-973 398h9v13h-9ZM-993 426h9v13h-9ZM-870 254h9v13h-9ZM-930 282h9v13h-9ZM-910 282h9v13h-9ZM-870 282h9v13h-9ZM-890 338h9v13h-9ZM-910 366h9v13h-9ZM-890 366h9v13h-9ZM-910 422h9v13h-9ZM-802 228h9v13h-9ZM-802 256h9v13h-9ZM-842 312h9v13h-9ZM-822 340h9v13h-9ZM-802 340h9v13h-9ZM-842 368h9v13h-9ZM-770 207h9v13h-9ZM-770 263h9v13h-9ZM-770 319h9v13h-9ZM-750 319h9v13h-9ZM-750 403h9v13h-9ZM-699 224h9v13h-9ZM-679 252h9v13h-9ZM-679 308h9v13h-9ZM-679 336h9v13h-9ZM-699 392h9v13h-9ZM-624 259h9v13h-9ZM-624 343h9v13h-9ZM-644 371h9v13h-9ZM-587 273h9v13h-9ZM-547 273h9v13h-9ZM-587 329h9v13h-9ZM-567 329h9v13h-9ZM-527 329h9v13h-9ZM-587 385h9v13h-9ZM-567 385h9v13h-9ZM-527 385h9v13h-9ZM-587 413h9v13h-9ZM-498 247h9v13h-9ZM-478 275h9v13h-9ZM-498 331h9v13h-9ZM-498 387h9v13h-9ZM-478 387h9v13h-9ZM-498 415h9v13h-9ZM-478 415h9v13h-9ZM-412 244h9v13h-9ZM-432 300h9v13h-9ZM-432 356h9v13h-9ZM-392 412h9v13h-9ZM-306 263h9v13h-9ZM-346 291h9v13h-9ZM-346 375h9v13h-9ZM-346 403h9v13h-9ZM-326 403h9v13h-9ZM-306 403h9v13h-9ZM-219 272h9v13h-9ZM-239 300h9v13h-9ZM-259 328h9v13h-9ZM-219 328h9v13h-9ZM-279 412h9v13h-9ZM-259 412h9v13h-9ZM-239 412h9v13h-9ZM-219 412h9v13h-9ZM-191 297h9v13h-9ZM-191 325h9v13h-9ZM-191 353h9v13h-9ZM-141 196h9v13h-9ZM-121 196h9v13h-9ZM-121 224h9v13h-9ZM-121 308h9v13h-9ZM-121 336h9v13h-9ZM-141 420h9v13h-9ZM-79 225h9v13h-9ZM-79 253h9v13h-9ZM-59 281h9v13h-9ZM-79 309h9v13h-9ZM-79 421h9v13h-9ZM-18 303h9v13h-9ZM2 303h9v13h-9ZM2 415h9v13h-9ZM83 249h9v13h-9ZM83 305h9v13h-9ZM63 361h9v13h-9ZM63 389h9v13h-9ZM131 227h9v13h-9ZM171 227h9v13h-9ZM111 255h9v13h-9ZM131 255h9v13h-9ZM171 283h9v13h-9ZM111 311h9v13h-9ZM171 339h9v13h-9ZM111 395h9v13h-9ZM171 423h9v13h-9ZM203 236h9v13h-9ZM203 264h9v13h-9ZM223 292h9v13h-9ZM203 376h9v13h-9ZM223 376h9v13h-9ZM301 253h9v13h-9ZM301 281h9v13h-9ZM261 309h9v13h-9ZM301 309h9v13h-9ZM301 393h9v13h-9ZM261 421h9v13h-9ZM281 421h9v13h-9ZM371 202h9v13h-9ZM351 230h9v13h-9ZM371 230h9v13h-9ZM331 286h9v13h-9ZM371 314h9v13h-9ZM331 342h9v13h-9ZM351 342h9v13h-9ZM351 426h9v13h-9ZM427 227h9v13h-9ZM427 283h9v13h-9ZM407 423h9v13h-9ZM480 374h9v13h-9ZM480 402h9v13h-9ZM574 215h9v13h-9ZM514 243h9v13h-9ZM574 243h9v13h-9ZM554 299h9v13h-9ZM514 327h9v13h-9ZM534 411h9v13h-9ZM554 411h9v13h-9ZM574 411h9v13h-9ZM607 219h9v13h-9ZM627 247h9v13h-9ZM647 247h9v13h-9ZM627 275h9v13h-9ZM647 275h9v13h-9ZM607 331h9v13h-9ZM647 331h9v13h-9ZM607 359h9v13h-9ZM647 387h9v13h-9ZM627 415h9v13h-9ZM683 280h9v13h-9ZM703 280h9v13h-9ZM683 308h9v13h-9ZM703 308h9v13h-9ZM703 364h9v13h-9ZM703 392h9v13h-9ZM723 392h9v13h-9ZM723 420h9v13h-9ZM770 218h9v13h-9ZM830 246h9v13h-9ZM770 274h9v13h-9ZM790 274h9v13h-9ZM770 302h9v13h-9ZM770 330h9v13h-9ZM770 358h9v13h-9ZM830 358h9v13h-9ZM790 386h9v13h-9ZM858 267h9v13h-9ZM858 323h9v13h-9ZM878 323h9v13h-9ZM898 323h9v13h-9ZM858 351h9v13h-9ZM898 351h9v13h-9ZM935 267h9v13h-9ZM955 351h9v13h-9ZM935 379h9v13h-9ZM1013 229h9v13h-9ZM993 257h9v13h-9ZM993 313h9v13h-9ZM1013 369h9v13h-9ZM1013 425h9v13h-9ZM1065 203h9v13h-9ZM1045 259h9v13h-9ZM1045 343h9v13h-9ZM1065 371h9v13h-9ZM1045 399h9v13h-9ZM1110 246h9v13h-9ZM1150 246h9v13h-9ZM1130 330h9v13h-9ZM1150 330h9v13h-9ZM1110 358h9v13h-9ZM1150 386h9v13h-9ZM1216 280h9v13h-9ZM1236 280h9v13h-9ZM1236 308h9v13h-9ZM1236 364h9v13h-9ZM1196 392h9v13h-9ZM1236 392h9v13h-9ZM1278 209h9v13h-9ZM1278 293h9v13h-9ZM1318 293h9v13h-9ZM1278 321h9v13h-9ZM1298 321h9v13h-9ZM1318 321h9v13h-9ZM1278 349h9v13h-9ZM1298 349h9v13h-9ZM1278 377h9v13h-9ZM1318 377h9v13h-9ZM1367 276h9v13h-9ZM1347 304h9v13h-9ZM1367 304h9v13h-9ZM1367 360h9v13h-9ZM1347 388h9v13h-9ZM1406 293h9v13h-9ZM1406 321h9v13h-9ZM1426 321h9v13h-9ZM1406 405h9v13h-9ZM1478 268h9v13h-9ZM1458 296h9v13h-9ZM1478 296h9v13h-9ZM1478 324h9v13h-9ZM1458 352h9v13h-9ZM1478 380h9v13h-9ZM1478 408h9v13h-9ZM1513 252h9v13h-9ZM1533 280h9v13h-9ZM1533 308h9v13h-9ZM1533 336h9v13h-9ZM1533 364h9v13h-9ZM1513 392h9v13h-9ZM1533 392h9v13h-9ZM1567 195h9v13h-9ZM1587 195h9v13h-9ZM1567 223h9v13h-9ZM1587 223h9v13h-9ZM1567 251h9v13h-9ZM1587 335h9v13h-9ZM1567 363h9v13h-9ZM1567 391h9v13h-9ZM1567 419h9v13h-9ZM1640 207h9v13h-9ZM1660 207h9v13h-9ZM1620 291h9v13h-9ZM1660 291h9v13h-9ZM1660 319h9v13h-9ZM1640 375h9v13h-9ZM1660 375h9v13h-9ZM1660 403h9v13h-9ZM1719 246h9v13h-9ZM1699 274h9v13h-9ZM1719 302h9v13h-9ZM1699 330h9v13h-9ZM1719 358h9v13h-9ZM1763 274h9v13h-9ZM1783 274h9v13h-9ZM1763 330h9v13h-9ZM1803 358h9v13h-9ZM1763 414h9v13h-9ZM1839 272h9v13h-9ZM1839 328h9v13h-9ZM1859 328h9v13h-9ZM1839 356h9v13h-9ZM1839 384h9v13h-9ZM1859 384h9v13h-9ZM1879 384h9v13h-9ZM1859 412h9v13h-9ZM1879 412h9v13h-9ZM1927 247h9v13h-9ZM1927 387h9v13h-9Z"/><path class="cut front" d="M-1300 452V296H-1265.8V284H-1251.55V296H-1243V452Z"/><path class="cut front" d="M-1245 452V369H-1231.4V353H-1220.52V369H-1177V452Z"/><path class="cut front" d="M-1179 452V381H-1165.4V365H-1154.52V381H-1111V452Z"/><path class="cut front" d="M-1113 452V295H-1072.8V283H-1056.05V295H-1046V452Z"/><path class="cut front" d="M-1048 452V354L-1017.5 314L-987 354V452Z"/><path class="cut front" d="M-989 452V347H-940.4V335H-920.15V347H-908V452Z"/><path class="cut front" d="M-910 452V309H-877V297H-863.25V309H-855V452Z"/><path class="cut front" d="M-857 452V350L-843.56 322H-786.44L-773 350V452Z"/><path class="cut front" d="M-775 452V329L-748 289L-721 329V452Z"/><path class="cut front" d="M-723 452V351L-677 311L-631 351V452Z"/><path class="cut front" d="M-633 452V372L-599.5 332L-566 372V452Z"/><path class="cut front" d="M-568 452V341L-553.44 313H-491.56L-477 341V452Z"/><path class="cut front" d="M-479 452V372H-461V356H-446.6V372H-389V452Z"/><path class="cut front" d="M-391 452V338L-376.12 310H-312.88L-298 338V452Z"/><path class="cut front" d="M-300 452V367H-248.4V355H-226.9V367H-214V452Z"/><path class="cut front" d="M-216 452V377H-203.6V361H-193.68V377H-154V452Z"/><path class="cut front" d="M-156 452V387L-119 347L-82 387V452Z"/><path class="cut front" d="M-84 452V356H-70.6V340H-59.88V356H-17V452Z"/><path class="cut front" d="M-19 452V293L-6.199999999999999 265H48.2L61 293V452Z"/><path class="cut front" d="M59 452V348H69.6V332H78.08V348H112V452Z"/><path class="cut front" d="M110 452V328H146V316H161V328H170V452Z"/><path class="cut front" d="M168 452V310H186.2V294H200.76V310H259V452Z"/><path class="cut front" d="M257 452V346H291.2V334H305.45V346H314V452Z"/><path class="cut front" d="M312 452V299L344 259L376 299V452Z"/><path class="cut front" d="M374 452V336H389.4V320H401.72V336H451V452Z"/><path class="cut front" d="M449 452V368L484 328L519 368V452Z"/><path class="cut front" d="M517 452V359H530.6V343H541.48V359H585V452Z"/><path class="cut front" d="M583 452V336H600V320H613.6V336H668V452Z"/><path class="cut front" d="M666 452V337H683V321H696.6V337H751V452Z"/><path class="cut front" d="M749 452V306H760.6V290H769.88V306H807V452Z"/><path class="cut front" d="M805 452V389L842.5 349L880 389V452Z"/><path class="cut front" d="M878 452V318L888.88 290H935.12L946 318V452Z"/><path class="cut front" d="M944 452V364L957.28 336H1013.72L1027 364V452Z"/><path class="cut front" d="M1025 452V360L1040.04 332H1103.96L1119 360V452Z"/><path class="cut front" d="M1117 452V386L1129.8 358H1184.2L1197 386V452Z"/><path class="cut front" d="M1195 452V384H1212V368H1225.6V384H1280V452Z"/><path class="cut front" d="M1278 452V310H1295.4V294H1309.32V310H1365V452Z"/><path class="cut front" d="M1363 452V309H1381V293H1395.4V309H1453V452Z"/><path class="cut front" d="M1451 452V289L1465.4 261H1526.6L1541 289V452Z"/><path class="cut front" d="M1539 452V321H1556.6V305H1570.68V321H1627V452Z"/><path class="cut front" d="M1625 452V361H1636.6V345H1645.88V361H1683V452Z"/><path class="cut front" d="M1681 452V379H1692.2V363H1701.16V379H1737V452Z"/><path class="cut front" d="M1735 452V295L1765.5 255L1796 295V452Z"/><path class="cut front" d="M1794 452V379L1834.5 339L1875 379V452Z"/><path class="cut front" d="M1873 452V332L1916.5 292L1960 332V452Z"/><path class="pane" d="M-1268 340h9v13h-9ZM-1167 397h9v13h-9ZM-1147 397h9v13h-9ZM-1101 311h9v13h-9ZM-1081 311h9v13h-9ZM-1101 367h9v13h-9ZM-1081 367h9v13h-9ZM-1101 395h9v13h-9ZM-1101 423h9v13h-9ZM-1036 370h9v13h-9ZM-1016 370h9v13h-9ZM-1036 426h9v13h-9ZM-1016 426h9v13h-9ZM-957 391h9v13h-9ZM-977 419h9v13h-9ZM-878 325h9v13h-9ZM-898 353h9v13h-9ZM-898 381h9v13h-9ZM-805 366h9v13h-9ZM-845 422h9v13h-9ZM-825 422h9v13h-9ZM-763 345h9v13h-9ZM-691 367h9v13h-9ZM-651 395h9v13h-9ZM-621 416h9v13h-9ZM-536 357h9v13h-9ZM-556 385h9v13h-9ZM-536 385h9v13h-9ZM-496 385h9v13h-9ZM-447 388h9v13h-9ZM-407 388h9v13h-9ZM-467 416h9v13h-9ZM-447 416h9v13h-9ZM-427 416h9v13h-9ZM-359 382h9v13h-9ZM-339 382h9v13h-9ZM-319 382h9v13h-9ZM-379 410h9v13h-9ZM-359 410h9v13h-9ZM-288 383h9v13h-9ZM-288 411h9v13h-9ZM-268 411h9v13h-9ZM-144 403h9v13h-9ZM-104 403h9v13h-9ZM-52 372h9v13h-9ZM33 309h9v13h-9ZM33 337h9v13h-9ZM-7 421h9v13h-9ZM91 392h9v13h-9ZM142 344h9v13h-9ZM122 400h9v13h-9ZM200 326h9v13h-9ZM180 354h9v13h-9ZM180 382h9v13h-9ZM180 410h9v13h-9ZM200 410h9v13h-9ZM269 362h9v13h-9ZM344 315h9v13h-9ZM324 343h9v13h-9ZM344 343h9v13h-9ZM324 371h9v13h-9ZM344 371h9v13h-9ZM344 427h9v13h-9ZM406 380h9v13h-9ZM426 380h9v13h-9ZM406 408h9v13h-9ZM481 384h9v13h-9ZM501 412h9v13h-9ZM549 375h9v13h-9ZM549 403h9v13h-9ZM615 380h9v13h-9ZM595 408h9v13h-9ZM615 408h9v13h-9ZM635 408h9v13h-9ZM678 353h9v13h-9ZM761 350h9v13h-9ZM781 406h9v13h-9ZM857 405h9v13h-9ZM890 334h9v13h-9ZM890 362h9v13h-9ZM890 390h9v13h-9ZM890 418h9v13h-9ZM996 380h9v13h-9ZM956 408h9v13h-9ZM1037 376h9v13h-9ZM1057 376h9v13h-9ZM1077 376h9v13h-9ZM1077 404h9v13h-9ZM1097 404h9v13h-9ZM1129 402h9v13h-9ZM1169 402h9v13h-9ZM1310 354h9v13h-9ZM1310 382h9v13h-9ZM1310 410h9v13h-9ZM1330 410h9v13h-9ZM1435 325h9v13h-9ZM1435 381h9v13h-9ZM1375 409h9v13h-9ZM1463 305h9v13h-9ZM1523 305h9v13h-9ZM1483 333h9v13h-9ZM1523 333h9v13h-9ZM1483 389h9v13h-9ZM1503 417h9v13h-9ZM1551 337h9v13h-9ZM1571 365h9v13h-9ZM1657 405h9v13h-9ZM1693 423h9v13h-9ZM1767 311h9v13h-9ZM1767 339h9v13h-9ZM1767 423h9v13h-9ZM1846 395h9v13h-9ZM1925 376h9v13h-9ZM1925 404h9v13h-9Z"/>
+      <g class="disc disc--sun"><path d="M300-400V100" stroke="var(--ink)" stroke-width="3"/><path class="cut" fill="var(--mime-color-energy)" d="M300.0 105.0L318.6 132.3L344.2 111.4L354.4 142.8L384.9 129.9L385.8 163.0L418.7 159.2L410.2 191.2L442.8 196.8L425.7 225.1L455.4 239.7L431.0 262.0L455.4 284.3L425.7 298.9L442.8 327.2L410.2 332.8L418.7 364.8L385.8 361.0L384.9 394.1L354.4 381.2L344.2 412.6L318.6 391.7L300.0 419.0L281.4 391.7L255.8 412.6L245.6 381.2L215.1 394.1L214.2 361.0L181.3 364.8L189.8 332.8L157.2 327.2L174.3 298.9L144.6 284.3L169.0 262.0L144.6 239.7L174.3 225.1L157.2 196.8L189.8 191.2L181.3 159.2L214.2 163.0L215.1 129.9L245.6 142.8L255.8 111.4L281.4 132.3Z"/><circle class="cut" cx="300" cy="262" r="127" fill="var(--mime-color-action)"/></g>
+      <g class="disc disc--moon"><path d="M300-400V130" stroke="var(--paper)" stroke-width="3"/><circle class="cut" cx="300" cy="262" r="138" fill="var(--paper)"/><g fill="none" stroke="var(--mime-color-text-muted)" stroke-width="3"><circle cx="204" cy="216" r="17"/><circle cx="404" cy="312" r="13"/><circle cx="376" cy="166" r="9"/><circle cx="194" cy="312" r="8"/></g></g>
+      <path class="cut" d="M-1400 452H2000V520H-1400Z" fill="var(--floor)"/>
+      <path d="M-1400 470H2000" stroke="var(--line)" stroke-width="2"/>
+      <g transform="translate(300 478)">
+        <g id="behind"></g>
+        <g class="joint" data-j="root">
+          <g class="joint" data-j="legL"><rect class="dark" x="-14" y="-12" width="28" height="86" rx="14"/><g class="joint" data-j="shinL"><rect class="dark" x="-12" y="-11" width="24" height="76" rx="11"/><g class="joint" data-j="footL"><path class="red" d="M11 10H-30Q-32-6-11-8L-9-14H11Z"/></g><circle class="pin" r="4.500"/></g></g>
+          <g class="joint" data-j="legR"><rect class="dark" x="-14" y="-12" width="28" height="86" rx="14"/><g class="joint" data-j="shinR"><rect class="dark" x="-12" y="-11" width="24" height="76" rx="11"/><g class="joint" data-j="footR"><path class="red" d="M-11 10H30Q32-6 11-8L9-14H-11Z"/></g><circle class="pin" r="4.500"/></g></g>
+          <g class="joint" data-j="torso">
+            <path class="light" d="M-38-104Q0-116 38-104L27 6Q0 12-27 6Z"/>
+            <g clip-path="url(#shirt)"><path class="stripe" d="M-50-82H50M-50-64H50M-50-46H50M-50-28H50M-50-10H50" stroke-width="8"/></g>
+            <path d="M-38-104Q0-116 38-104L27 6Q0 12-27 6Z" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <g class="joint" data-j="head">
+              <path class="dark" d="M-36-34Q-42-80 0-82Q42-80 36-34L30-22H-30Z"/>
+              <path class="light" d="M-31-44Q-31-66 0-66Q31-66 31-44Q31-2 0 0Q-31-2-31-44Z"/>
+              <g class="joint" data-j="eyes"><path d="M-13-50V-28M13-50V-28" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><ellipse cx="-13" cy="-39" rx="5" ry="6" fill="var(--ink)"/><ellipse cx="13" cy="-39" rx="5" ry="6" fill="var(--ink)"/></g>
+              <path d="M-9-17Q0-9 9-17Q0-20-9-17Z" fill="var(--mime-color-danger)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+              <path class="red" d="M-44-64Q-46-94 4-96Q50-94 46-70Q42-60 30-62Q0-70-32-58Q-42-56-44-64Z"/><path d="M4-96l5-10" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <path class="red" d="M-25-112Q0-98 25-112L27-99Q0-86-27-99Z"/><path class="red" d="M6-96L26-72L10-66L0-92Z"/>
+            <g class="joint" data-j="armL"><use href="#arm"/><g class="joint" data-j="foreL"><use href="#arm"/><g transform="translate(0 64)"><path class="light" d="M-11-8Q-14 14 0 16Q14 14 11-8Z"/><path class="light" d="M9-6Q22-6 19 5Q14 8 9 4Z"/></g><circle class="pin" r="4.500"/></g><circle class="pin" r="4.500"/></g>
+            <g class="joint" data-j="armR"><use href="#arm"/><g class="joint" data-j="foreR"><use href="#arm"/><g transform="translate(0 64) scale(-1 1)"><path class="light" d="M-11-8Q-14 14 0 16Q14 14 11-8Z"/><path class="light" d="M9-6Q22-6 19 5Q14 8 9 4Z"/></g><circle class="pin" r="4.500"/></g><circle class="pin" r="4.500"/></g>
+          </g>
+        </g>
+        <g id="before"></g>
+      </g>
+      <g class="ask"><g transform="translate(414 104) rotate(8)"><circle cx="4" cy="4" r="31" fill="var(--ink)"/><circle r="31" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><text text-anchor="middle" y="16" font-family="Bangers, system-ui" font-weight="900" font-size="46" fill="var(--ink)">?</text></g></g>
+    </svg>
+    <button class="act" id="act" aria-label="See what is being mimed"></button>
+    <svg class="curtain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g><path class="cloth" d="M-4-4H100V95Q90 101 80 96Q70 101 60 96Q50 101 40 96Q30 101 20 96Q10 101-4 96Z"/><path class="fold" d="M14-4H20V96Q17 98 14 98ZM34-4H40V96Q37 98 34 98ZM54-4H60V96Q57 98 54 98ZM74-4H80V96Q77 98 74 98ZM95-4H100V95L95 98Z"/></g></svg>
+    <svg class="curtain curtain--right" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g><path class="cloth" d="M-4-4H100V95Q90 101 80 96Q70 101 60 96Q50 101 40 96Q30 101 20 96Q10 101-4 96Z"/><path class="fold" d="M14-4H20V96Q17 98 14 98ZM34-4H40V96Q37 98 34 98ZM54-4H60V96Q57 98 54 98ZM74-4H80V96Q77 98 74 98ZM95-4H100V95L95 98Z"/></g></svg>
+    <div class="next">
+      <h2 class="mime-display mime-headline" id="chooser" data-t="CHOOSE_MODE" tabindex="-1"></h2>
+      <button class="mime-icon-button" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H5m7-7-7 7 7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section class="apron">
+    <p class="mime-display mime-title" data-t="TAGLINE"></p>
+    <button class="mime-button mime-button--large" id="play" data-t="PLAY"></button>
+  </section>
+</main>
+
+<div class="mime-card menu menu--languages" id="languages" popover></div>
+<div class="mime-card menu menu--note" id="note" popover><div class="mime-notice"><p class="mime-display mime-title" id="note-title"></p><p class="mime-muted" lang="en" dir="ltr">This screen already exists in the app and is not part of the prototype.</p><button class="mime-plain-button" popovertarget="note" popovertargetaction="hide" lang="en">Close</button></div></div>
+
+<script>
+// Copy comes from apps/mobile/src/assets/i18n.
+const COPY = {"en-US":{"NAME":"English","PLAY":"PLAY","TAGLINE":"The crazy mime game","SETTINGS":"Settings","RULES":"Rules","CHOOSE_MODE":"Choose your game mode"},"fr-FR":{"NAME":"Français","PLAY":"JOUER","TAGLINE":"Le jeu des mimes déjantés","SETTINGS":"Paramètres","RULES":"Règles","CHOOSE_MODE":"Choisis ton mode de jeu"},"de-DE":{"NAME":"Deutsch","PLAY":"SPIELEN","TAGLINE":"Das verrückte Mime-Spiel","SETTINGS":"Einstellungen","RULES":"Regeln","CHOOSE_MODE":"Wähle deinen Spielmodus"},"es-ES":{"NAME":"Español","PLAY":"JUGAR","TAGLINE":"El juego de mimos loco","SETTINGS":"Ajustes","RULES":"Reglas","CHOOSE_MODE":"Elige tu modo de juego"},"nb-NO":{"NAME":"Norsk bokmål","PLAY":"SPILL","TAGLINE":"Det ville mime-spillet","SETTINGS":"Innstillinger","RULES":"Regler","CHOOSE_MODE":"Velg spillmodus"},"sv-SE":{"NAME":"Svenska","PLAY":"SPELA","TAGLINE":"Det galna mimspelet","SETTINGS":"Inställningar","RULES":"Regler","CHOOSE_MODE":"Välj ditt spelläge"},"ru-RU":{"NAME":"Русский","PLAY":"ИГРАТЬ","TAGLINE":"Сумасшедшая игра в пантомиму","SETTINGS":"Настройки","RULES":"Правила","CHOOSE_MODE":"Выберите режим игры"},"ar-SA":{"NAME":"العربية","PLAY":"العب","TAGLINE":"لعبة التمثيل الصامت المجنونة","SETTINGS":"الإعدادات","RULES":"القواعد","CHOOSE_MODE":"اختر وضع اللعب"},"ar-MA":{"NAME":"الدارجة المغربية","PLAY":"لعب","TAGLINE":"لعبة الميمات الزوينة والمخلوعة","SETTINGS":"الإعدادات","RULES":"القوانين","CHOOSE_MODE":"اختار مود اللعب"},"ja-JP":{"NAME":"日本語","PLAY":"プレイ","TAGLINE":"クレイジーなマイムゲーム","SETTINGS":"設定","RULES":"ルール","CHOOSE_MODE":"ゲームモードを選択"},"ko-KR":{"NAME":"한국어","PLAY":"플레이","TAGLINE":"유쾌한 몸짓 게임","SETTINGS":"설정","RULES":"규칙","CHOOSE_MODE":"게임 모드를 선택하세요"},"zh-Hans":{"NAME":"简体中文","PLAY":"玩","TAGLINE":"疯狂哑剧游戏","SETTINGS":"设置","RULES":"规则","CHOOSE_MODE":"选择你的游戏模式"}};
+const $ = (selector) => document.querySelector(selector);
+const home = $('#home');
+const root = document.documentElement;
+
+/* ── Puppet ── Angles are absolute: 0 hangs down, 90 points left, -90 points right, 180 points up. */
+const ARM = 54, LEG = 62, FOOT = 56, SHOULDER = 31, NECK = -108;
+const ACTS = [
+  { // Trapped in a box
+    lean: 0, head: -5, eyes: 4, armL: [62, 168], armR: [-98, -176], legL: [10, 4], legR: [-10, -4],
+    front: '<path class="thing thing--open" d="M-132-334H112V6H-132ZM-132-334L-100-366H144L112-334M144-366V-26L112 6"/>',
+  },
+  { // Holding an umbrella in the wind
+    lean: -7, head: -6, eyes: 3, armL: [58, 104], armR: [-118, -178], legL: [12, 2], legR: [-46, 34],
+    back: (p) => `<g transform="translate(${p.R}) rotate(-8) scale(0.88)"><path class="thing thing--open" d="M0 26Q0 40-12 40Q-22 40-22 30M0 26V-112"/><path class="thing" d="M-118-62Q-104-146 0-150Q104-146 118-62Q98-80 79-62Q59-80 39-62Q20-80 0-62Q-20-80-39-62Q-59-80-79-62Q-98-80-118-62Z"/></g>`,
+  },
+  { // Pulling a rope
+    x: -34, lean: -22, head: -8, eyes: 5, armL: [-62, -84], armR: [-84, -92], legL: [4, 26], legR: [-52, -30],
+    front: ({ L, R }) => `<path class="thing thing--rope" d="M${L}L${R}L900 ${R[1]}M${L}Q${L[0] - 8} ${L[1] + 70} ${L[0] + 34} -12T${L[0] + 120} -4"/>`,
+  },
+  { // Playing the violin
+    lean: 4, head: 14, eyes: -4, armL: [50, 118], armR: [-50, 85], legL: [14, 6], legR: [-8, -18],
+    front: ({ L, R }) => {
+      const chin = [-6, -232];
+      const angle = (Math.atan2(L[1] - chin[1], L[0] - chin[0]) * 180) / Math.PI;
+      const neck = Math.hypot(L[0] - chin[0], L[1] - chin[1]);
+      return `<g transform="translate(${chin}) rotate(${angle})"><path class="thing" d="M66-6H${neck + 12}V6H66Z"/><path class="thing" d="M0 0C-2-30 22-34 34-24Q40-18 46-22C62-28 76-18 76 0C76 18 62 28 46 22Q40 18 34 24C22 34-2 30 0 0Z"/></g><path class="thing thing--open" d="M${R}L${R[0] - 118} ${R[1] - 112}"/>`;
+    },
+  },
+];
+const LIMP = { lean: 0, head: 16, eyes: 0, armL: [6, 2], armR: [-6, -2], legL: [5, 2], legR: [-5, -2] };
+
+const reach = (angle, length) => { const r = (angle * Math.PI) / 180; return [-Math.sin(r) * length, Math.cos(r) * length]; };
+const turn = ([x, y], angle) => { const r = (angle * Math.PI) / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+const add = (...points) => points.reduce(([a, b], [c, d]) => [a + c, b + d]);
+const joint = (name, x, y, angle) => { $(`[data-j="${name}"]`).style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`; };
+
+function pose(p) {
+  const drop = (leg) => reach(leg[0], LEG)[1] + reach(leg[1], FOOT)[1] + 10;
+  const hip = [p.x ?? 0, -Math.max(drop(p.legL), drop(p.legR))];
+  joint('root', ...hip, 0);
+  joint('torso', 0, 0, p.lean);
+  joint('head', 0, NECK, p.head);
+  joint('eyes', p.eyes, 0, 0);
+  const hands = {};
+  for (const [side, s] of [['L', -1], ['R', 1]]) {
+    const [upper, fore] = p[`arm${side}`], [thigh, shin] = p[`leg${side}`];
+    joint(`arm${side}`, s * SHOULDER, -92, upper - p.lean);
+    joint(`fore${side}`, 0, ARM, fore - upper);
+    joint(`leg${side}`, s * 13, 0, thigh);
+    joint(`shin${side}`, 0, LEG, shin - thigh);
+    joint(`foot${side}`, 0, FOOT, -shin);
+    hands[side] = add(hip, turn([s * SHOULDER, -92], p.lean), reach(upper, ARM), reach(fore, 70)).map(Math.round);
+  }
+  return hands;
+}
+
+let act = -1;
+const draw = (part, hands) => `<g class="object">${typeof part === 'function' ? part(hands) : part ?? ''}</g>`;
+function nextAct() {
+  act = (act + 1) % ACTS.length;
+  const hands = pose(ACTS[act]);
+  $('#behind').innerHTML = draw(ACTS[act].back, hands);
+  $('#before').innerHTML = draw(ACTS[act].front, hands);
+  home.removeAttribute('data-revealed');
+  $('#act').setAttribute('aria-label', 'See what is being mimed');
+}
+function reveal() {
+  home.setAttribute('data-revealed', '');
+  document.querySelectorAll('.object').forEach((node) => node.classList.add('is-shown'));
+  $('#act').setAttribute('aria-label', 'Next mime');
+}
+$('#act').addEventListener('click', () => (home.hasAttribute('data-revealed') ? nextAct() : reveal()));
+
+/* ── Curtain ── */
+function curtain(closed) {
+  home.dataset.curtain = closed ? 'closed' : 'open';
+  home.toggleAttribute('data-next', closed);
+  $('#act').disabled = closed;
+}
+$('#play').addEventListener('click', () => { curtain(true); $('#chooser').focus(); });
+$('#back').addEventListener('click', () => { curtain(false); nextAct(); $('#play').focus(); });
+
+/* ── Language, theme, existing screens ── */
+function setLanguage(locale) {
+  const copy = COPY[locale];
+  root.lang = locale;
+  root.dir = locale.startsWith('ar') ? 'rtl' : 'ltr';
+  $('#code').textContent = locale.slice(0, 2).toUpperCase();
+  document.querySelectorAll('[data-t]').forEach((node) => { node.textContent = copy[node.dataset.t]; });
+  document.querySelectorAll('[data-note]').forEach((node) => node.setAttribute('aria-label', copy[node.dataset.note]));
+  document.querySelectorAll('[data-locale]').forEach((node) => node.setAttribute('aria-pressed', node.dataset.locale === locale));
+}
+for (const [locale, { NAME }] of Object.entries(COPY)) {
+  const button = Object.assign(document.createElement('button'), { className: 'mime-plain-button', textContent: NAME, lang: locale });
+  button.dataset.locale = locale;
+  button.addEventListener('click', () => { setLanguage(locale); $('#languages').hidePopover(); });
+  $('#languages').append(button);
+}
+const setTheme = (theme) => { root.dataset.theme = theme; $('#theme').setAttribute('aria-pressed', theme === 'dark'); $('#theme').setAttribute('aria-label', 'Dark theme'); };
+$('#theme').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+document.querySelectorAll('[data-note]').forEach((node) => node.addEventListener('click', () => {
+  $('#note-title').textContent = node.getAttribute('aria-label');
+  $('#note').showPopover();
+}));
+
+/* ── Opening: the puppet hangs limp, the curtain parts, it comes to life ── */
+setTheme(root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
+setLanguage(Object.keys(COPY).find((locale) => navigator.language.startsWith(locale.slice(0, 2))) ?? 'en-US');
+pose(LIMP);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+setTimeout(() => curtain(false), still ? 0 : 350);
+setTimeout(nextAct, still ? 0 : 900);
+</script>
+<script type="module">
+{
+// Depth: the two city rows become paper planes at their own distance; the puppet, discs, floor and curtains stay SVG.
+const home = document.getElementById('home'), stage = home.querySelector('.stage'), set = stage.querySelector('.set');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let THREE = null;
+if (!still.matches) { try { THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); } catch (e) { THREE = null; } }
+if (THREE) depth();
+
+function depth() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  const D = 1000, VB = { x: -1305, y: 120, w: 3260, h: 380 }, NEAR = 120, AX = 80, AY = 40;
+  const panes = set.querySelectorAll('.pane');
+  const LAYERS = [
+    { z: -450, fill: '--flat-back', paths: [...set.querySelectorAll('.cut.back'), panes[0]] },
+    { z: -180, fill: '--flat-front', paths: [...set.querySelectorAll('.cut.front'), panes[1]] },
+  ];
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.domElement.className = 'depth';
+  stage.insertBefore(renderer.domElement, set);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 10, 5000);
+  const meshes = LAYERS.map((L) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true })); m.position.z = L.z; scene.add(m); return m; });
+  const curtains = home.querySelectorAll('.curtain');
+  let u = 0, painted = 0, job = 0;
+
+  function layout() {
+    const sr = stage.getBoundingClientRect(), r = set.getBoundingClientRect();
+    if (!sr.width || !sr.height || !r.height) return;
+    renderer.setSize(sr.width, sr.height, false);
+    camera.aspect = sr.width / sr.height;
+    camera.fov = (2 * Math.atan(sr.height / 2 / D) * 180) / Math.PI;
+    camera.updateProjectionMatrix();
+    u = r.height / 500;
+    const cx = r.left - sr.left + (VB.x + VB.w / 2) * u, cy = r.top - sr.top + (VB.y + VB.h / 2) * u;
+    const X = cx - sr.width / 2, Y = sr.height / 2 - cy;
+    LAYERS.forEach((L, i) => { const s = (D - L.z) / D; meshes[i].position.x = X * s; meshes[i].position.y = Y * s; meshes[i].scale.set(VB.w * u * s, VB.h * u * s, 1); });
+    if (!painted || Math.abs(u - painted) / painted > 0.15) paint();
+    kick();
+  }
+
+  // Draw one city row from the scene's own paths and colours, as a flat bitmap.
+  function raster(L, scale) {
+    const c = getComputedStyle(document.documentElement), v = (n) => c.getPropertyValue(n).trim();
+    const under = `<rect x="${VB.x}" y="448" width="${VB.w}" height="${VB.y + VB.h - 448}" fill="${v(L.fill)}"/>`; // runs on under the floor, so no sky shows when the row moves
+    const body = under + L.paths.map((p) => p.classList.contains('pane')
+      ? `<path d="${p.getAttribute('d')}" fill="${v('--pane')}"/>`
+      : `<path d="${p.getAttribute('d')}" fill="${v(L.fill)}" stroke="${v('--line')}" stroke-width="3" stroke-linejoin="round"/>`).join('');
+    const W = Math.round(VB.w * scale), H = Math.round(VB.h * scale);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}">${body}</svg>`;
+    return new Promise((ok, no) => {
+      const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      img.onload = () => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.getContext('2d').drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url); ok(cv); };
+      img.onerror = () => { URL.revokeObjectURL(url); no(new Error('raster')); };
+      img.src = url;
+    });
+  }
+  async function paint() {
+    const mine = ++job;
+    painted = u;
+    const max = Math.min(renderer.capabilities.maxTextureSize, 8192);
+    const scale = Math.min(u * renderer.getPixelRatio(), max / VB.w);
+    try {
+      const canvases = await Promise.all(LAYERS.map((L) => raster(L, scale)));
+      if (mine !== job) return;
+      canvases.forEach((cv, i) => {
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        meshes[i].material.map?.dispose();
+        meshes[i].material.map = tex;
+        meshes[i].material.needsUpdate = true;
+      });
+      home.classList.add('has-depth');
+      kick();
+    } catch (e) { home.classList.remove('has-depth'); }
+  }
+
+  // Only the viewer's hand (or the phone's tilt) moves the camera; nothing drifts by itself.
+  const target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+  let running = false;
+  function frame() {
+    cur.x += (target.x - cur.x) * 0.12; cur.y += (target.y - cur.y) * 0.12;
+    const busy = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.001;
+    const ox = cur.x * AX, oy = -cur.y * AY;
+    camera.position.set(ox, oy, D); camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+    const k = NEAR / (D - NEAR);
+    curtains.forEach((el) => { el.style.translate = `${(-ox * k).toFixed(2)}px ${(oy * k).toFixed(2)}px`; });
+    if (busy) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  const clamp = (n) => Math.max(-1, Math.min(1, n));
+  home.addEventListener('pointermove', (e) => { const r = home.getBoundingClientRect(); target.x = clamp(((e.clientX - r.left) / r.width - 0.5) * 2); target.y = clamp(((e.clientY - r.top) / r.height - 0.5) * 2); kick(); });
+  home.addEventListener('pointerleave', () => { target.x = 0; target.y = 0; kick(); });
+  addEventListener('deviceorientation', (e) => { if (e.gamma == null) return; target.x = clamp(e.gamma / 30); target.y = clamp((e.beta - 45) / 30); kick(); });
+
+  const ro = new ResizeObserver(layout); ro.observe(stage);
+  const mo = new MutationObserver(paint); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  still.addEventListener('change', () => { if (still.matches) { home.classList.remove('has-depth'); renderer.domElement.remove(); curtains.forEach((el) => { el.style.translate = ''; }); job++; } });
+  layout();
+}
+}
+</script>
+</body>
+</html>

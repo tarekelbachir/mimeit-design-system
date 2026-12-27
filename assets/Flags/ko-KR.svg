@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="60" viewBox="0 0 3 2">
+  <rect width="3" height="2" fill="#ffffff"></rect>
+
+  <defs>
+    <clipPath id="top-half">
+      <rect x="1.08" y="0.58" width="0.84" height="0.42"></rect>
+    </clipPath>
+  </defs>
+
+  <circle cx="1.5" cy="1" r="0.42" fill="#0047A0"></circle>
+  <g clip-path="url(#top-half)">
+    <circle cx="1.5" cy="1" r="0.42" fill="#CD2E3A"></circle>
+  </g>
+  <circle cx="1.5" cy="0.79" r="0.21" fill="#0047A0"></circle>
+  <circle cx="1.5" cy="1.21" r="0.21" fill="#CD2E3A"></circle>
+
+  <g fill="#000000">
+    <g transform="translate(0.62 0.48) rotate(-33)">
+      <rect x="-0.18" y="-0.12" width="0.36" height="0.045"></rect>
+      <rect x="-0.18" y="-0.0225" width="0.36" height="0.045"></rect>
+      <rect x="-0.18" y="0.075" width="0.36" height="0.045"></rect>
+    </g>
+
+    <g transform="translate(2.38 0.48) rotate(33)">
+      <rect x="-0.18" y="-0.12" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="-0.12" width="0.145" height="0.045"></rect>
+      <rect x="-0.18" y="-0.0225" width="0.36" height="0.045"></rect>
+      <rect x="-0.18" y="0.075" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="0.075" width="0.145" height="0.045"></rect>
+    </g>
+
+    <g transform="translate(0.62 1.52) rotate(33)">
+      <rect x="-0.18" y="-0.12" width="0.36" height="0.045"></rect>
+      <rect x="-0.18" y="-0.0225" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="-0.0225" width="0.145" height="0.045"></rect>
+      <rect x="-0.18" y="0.075" width="0.36" height="0.045"></rect>
+    </g>
+
+    <g transform="translate(2.38 1.52) rotate(-33)">
+      <rect x="-0.18" y="-0.12" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="-0.12" width="0.145" height="0.045"></rect>
+      <rect x="-0.18" y="-0.0225" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="-0.0225" width="0.145" height="0.045"></rect>
+      <rect x="-0.18" y="0.075" width="0.145" height="0.045"></rect>
+      <rect x="0.035" y="0.075" width="0.145" height="0.045"></rect>
+    </g>
+  </g>
+</svg>

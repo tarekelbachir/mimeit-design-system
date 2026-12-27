@@ -1,0 +1,64 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mime It</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--mime-color-bg); color:var(--mime-color-text); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .action { fill:var(--mime-color-action); stroke:var(--mime-color-action-edge); }
+  .action-sh { fill:var(--mime-color-action-edge); }
+  .energy { fill:var(--mime-color-energy); stroke:var(--mime-color-energy-edge); }
+  .energy-sh { fill:var(--mime-color-energy-edge); }
+  .success { fill:var(--mime-color-success); stroke:var(--mime-color-success-edge); }
+  .success-sh { fill:var(--mime-color-success-edge); }
+  .ink { fill:var(--mime-color-text); stroke:var(--mime-color-outline); }
+  .ink-sh { fill:var(--mime-color-shadow); }
+  .wave { fill:var(--mime-color-wave); }
+  .blk { stroke-width:var(--mime-stroke-line); }
+  .ctl { rx:var(--mime-radius-control); }
+  .crd { rx:var(--mime-radius-card); }
+  .pil { rx:24px; }
+  .tb, .ts { transform-box:fill-box; transform-origin:center; }
+  .tb { transform:rotate(var(--mime-tilt-button)); }
+  .ts { transform:rotate(var(--mime-tilt-sticker)); }
+  .tb.sh { transform:translate(var(--mime-punch-md), var(--mime-punch-md)) rotate(var(--mime-tilt-button)); }
+  .ts.sh { transform:translate(var(--mime-punch-md), var(--mime-punch-md)) rotate(var(--mime-tilt-sticker)); }
+  .sh.flat { transform:translate(var(--mime-punch-md), var(--mime-punch-md)); }
+  .words { position:absolute; left:var(--mime-space-6); bottom:var(--mime-space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:96px; line-height:.92; font-weight:900; letter-spacing:.04em; color:var(--mime-color-text); }
+  .tag { margin:var(--mime-space-2) 0 0 4px; font-family:var(--font-body); font-size:14px; line-height:20px; color:var(--mime-color-text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      mime-color-action 176×232 slab bled off the top (the brand's yellow, largest) · mime-color-energy 128×128 sticker · mime-color-text 128×176 ink block bled off the right · mime-color-success 200×48 pill; each outlined mime-stroke-line in its *-edge with a hard mime-punch-md shadow — about 40% of 960×288
+  arrangement staggered stack of printed blocks, tilted like the buttons (mime-tilt-button) and stickers (mime-tilt-sticker), as if pressed onto paper
+  pattern     literal motif, the wave: "time is the rising wave" (.mime-stage__wave) — mime-color-wave band with its crest at the source's 5rem (80px) pitch, 1rem tall, rising over the blocks' feet
+  scales      sides in mime-space-6/mime-space-8 multiples; corners mime-radius-control (slab, ink), mime-radius-card (sticker), pill rx = half of 48; offsets mime-punch-md
+-->
+<rect class="action-sh ctl tb sh" x="24" y="-24" width="176" height="232" rx="12"/>
+<rect class="action blk ctl tb" x="24" y="-24" width="176" height="232" rx="12"/>
+<rect class="ink-sh ctl sh flat" x="376" y="-16" width="128" height="176" rx="12"/>
+<rect class="ink blk ctl" x="376" y="-16" width="128" height="176" rx="12"/>
+<rect class="energy-sh crd ts sh" x="224" y="56" width="128" height="128" rx="20"/>
+<rect class="energy blk crd ts" x="224" y="56" width="128" height="128" rx="20"/>
+<rect class="success-sh pil tb sh" x="232" y="200" width="200" height="48" rx="24"/>
+<rect class="success blk pil tb" x="232" y="200" width="200" height="48" rx="24"/>
+<path class="wave" d="M0 240Q20 224 40 240 T80 240 T120 240 T160 240 T200 240 T240 240 T280 240 T320 240 T360 240 T400 240 T440 240 T480 240 V288 H0 Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Mime It</h1>
+<p class="tag">A printed party game that came to life.</p>
+</div>
+</div>
+</body>
+</html>
