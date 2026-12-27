@@ -1,7 +1,6 @@
 # Badge
 
-A round ink-outlined marker for a team letter or a rank.
+A state or a count, in a word.
 
-- Markup: `<span class="mime-badge">A</span>`; `mime-badge--b` for team B (`energy`).
-- Always holds a letter, number or word: colour never signals alone.
-- At least 2rem, `mime-text-caption`, weight 800.
+- Fill of its meaning with the matching `on-*` text, line `edge`, `radius-pill`, `text-caption`.
+- The word carries the meaning; the colour only makes it quicker to find.

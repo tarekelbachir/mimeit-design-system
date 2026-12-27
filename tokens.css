@@ -1,35 +1,26 @@
 /* Mime It — generated from tokens.json */
 :root, [data-theme="light"] {
-  --mime-color-bg: #f7efe0; /* Page and stage background (`.mime-stage`). Ground for `mime-color-text`, `mime-color-text-muted` and the `text-*` roles. */
-  --mime-color-surface: #fffaf0; /* Cards, the segmented-choice track and player rows. Ground for every `text-*` role. */
-  --mime-color-surface-sunken: #efdfc4; /* Fields, chips and disabled buttons; Tailwind `muted` and `accent`. Ground for every `text-*` role. */
-  --mime-color-text: #1f2a44; /* Body copy and Bangers display text on `bg`, `surface`, `surface-sunken` and on the `wave`. 4.5:1 or more on all of them in both themes. */
-  --mime-color-text-muted: #596278; /* Secondary lines, placeholders and disabled labels on `bg`, `surface` and `surface-sunken`. */
-  --mime-color-text-accent: #a3401c; /* Accent meaning as text (the "mimed" stat). Never use the `energy` fill as a text colour. On `bg`, `surface`, `surface-sunken`. */
-  --mime-color-text-success: #1b6b61; /* Success meaning as text (the "guessed" stat). On `bg`, `surface`, `surface-sunken`. */
-  --mime-color-text-danger: #a02c42; /* Danger meaning as text (remove a player, plain danger button). On `bg`, `surface`, `surface-sunken`. */
-  --mime-color-outline: #1f2a44; /* Thick ink border of cards and badges. */
-  --mime-color-outline-control: #596278; /* Border of fields, player rows and segmented choices, and the edge of a disabled button: 3:1 or more on every surface. */
-  --mime-color-shadow: #1f2a44; /* Hard, unblurred shadow of cards (offset `mime-punch-md`). */
-  --mime-color-focus: #a3401c; /* Focus ring (`mime-stroke-focus` solid, offset the same). 3:1 or more on every surface. */
-  --mime-color-action: #f2b632; /* Main button, selection, first place, team A, value stickers. Tailwind `primary`. */
-  --mime-color-on-action: #1f2a44; /* Text and icons on an `action` fill. */
-  --mime-color-action-edge: #1f2a44; /* Border and hard shadow of an `action` block. A darker shade of the fill in dark theme so the shadow stays visible. */
-  --mime-color-energy: #f07a50; /* Second emphasis and team B. Tailwind `secondary`. */
-  --mime-color-on-energy: #1f2a44; /* Text on an `energy` fill: ink, not white, for readability. */
-  --mime-color-energy-edge: #1f2a44; /* Border and hard shadow of an `energy` block. */
-  --mime-color-success: #38b2a2; /* Found and confirm fills (`mime-button--success`). */
-  --mime-color-on-success: #1f2a44; /* Text on a `success` fill. */
-  --mime-color-success-edge: #1f2a44; /* Border and hard shadow of a `success` block. */
-  --mime-color-danger: #b8324b; /* Pass and remove fills (`mime-button--danger`). Tailwind `destructive`. */
-  --mime-color-on-danger: #fffaf0; /* Text on a `danger` fill. */
-  --mime-color-danger-edge: #1f2a44; /* Border and hard shadow of a `danger` block. */
-  --mime-color-wave: #f07a50; /* Elapsed time: the wave rising behind the stage text (`.mime-stage__wave`). `mime-color-text` reads on it. */
-  --mime-color-misprint: var(--mime-color-energy); /* Double-ink shadow behind Bangers headings, offset `mime-punch-ink`. Decoration only: the text itself carries the contrast. */
-  --mime-color-sky: #38b2a2; /* The sky of the stage (`.mime-set`), behind the paper town. Decoration: no text sits on it. */
-  --mime-color-floor: #efdfc4; /* The boards of the stage (`.mime-floor`). Play stands on it. Ground for `mime-color-text`. */
-  --mime-color-cloth: #f2b632; /* The backcloth that hides the town while someone mimes (`.mime-backcloth`). Cards lie on it, never text. */
-  --mime-color-cloth-ray: #f4c254; /* The rays printed on the backcloth, 9° wide: one step lighter than `mime-color-cloth`. */
+  --mime-color-bg: #f7efe0; /* The ground everything sits on. */
+  --mime-color-surface: #fffaf0; /* What is laid on the ground: cards, sheets, menus. */
+  --mime-color-surface-sunken: #efdfc4; /* What is hollowed out: fields, tracks, disabled blocks. */
+  --mime-color-text: #1f2a44; /* Main text, on any ground. */
+  --mime-color-text-muted: #596278; /* Secondary text and placeholders, on any ground. */
+  --mime-color-text-accent: #a3401c; /* A link or an emphasis, as text. */
+  --mime-color-text-success: #1b6b61; /* Success, as text. */
+  --mime-color-text-danger: #a02c42; /* Danger or error, as text. */
+  --mime-color-outline: #1f2a44; /* The line around a surface or a control. 3:1 or more on any ground. */
+  --mime-color-edge: #1f2a44; /* The line around a filled block. */
+  --mime-color-focus: #a3401c; /* Focus ring. 3:1 or more on any ground. */
+  --mime-color-action: #f2b632; /* The one main action, and what is selected. */
+  --mime-color-on-action: #1f2a44; /* Text and icons on `action`. */
+  --mime-color-energy: #f07a50; /* The second accent, when two things must be told apart. */
+  --mime-color-on-energy: #1f2a44; /* Text and icons on `energy`. */
+  --mime-color-success: #38b2a2; /* Done, right, live. */
+  --mime-color-on-success: #1f2a44; /* Text and icons on `success`. */
+  --mime-color-danger: #b8324b; /* Wrong, destructive, urgent. */
+  --mime-color-on-danger: #fffaf0; /* Text and icons on `danger`. */
+  --mime-shadow-raised: 0.375rem 0.375rem 0 #1f2a44; /* What can be pressed, and cards. */
+  --mime-shadow-floating: 0.5rem 0.5rem 0 #1f2a44; /* What passes over the rest: menus, dialogs. */
 }
 [data-theme="dark"] {
   --mime-color-bg: #141b2d;
@@ -40,137 +31,51 @@
   --mime-color-text-accent: #ffa27f;
   --mime-color-text-success: #6fd6c7;
   --mime-color-text-danger: #ff92a3;
-  --mime-color-outline: #0b1020;
-  --mime-color-outline-control: #7f8aa3;
-  --mime-color-shadow: #0b1020;
+  --mime-color-outline: #7f8aa3;
+  --mime-color-edge: #0b1020;
   --mime-color-focus: #f2b632;
   --mime-color-action: #f2b632;
   --mime-color-on-action: #1f2a44;
-  --mime-color-action-edge: #8a6416;
   --mime-color-energy: #f07a50;
   --mime-color-on-energy: #1f2a44;
-  --mime-color-energy-edge: #7a3218;
   --mime-color-success: #38b2a2;
   --mime-color-on-success: #1f2a44;
-  --mime-color-success-edge: #17564d;
   --mime-color-danger: #b8324b;
   --mime-color-on-danger: #fffaf0;
-  --mime-color-danger-edge: #5e1626;
-  --mime-color-wave: #a3401c;
-  --mime-color-misprint: var(--mime-color-energy);
-  --mime-color-sky: #17564d;
-  --mime-color-floor: #1f2840;
-  --mime-color-cloth: #8a6416;
-  --mime-color-cloth-ray: #996f1a;
-}
-[data-theme="classic"] {
-  --mime-color-bg: #fff6ea;
-  --mime-color-surface: #fffaf2;
-  --mime-color-surface-sunken: #ffe6c9;
-  --mime-color-text: #211626;
-  --mime-color-text-muted: #6a5b76;
-  --mime-color-text-accent: #a83c14;
-  --mime-color-text-success: #17694d;
-  --mime-color-text-danger: #b32a3a;
-  --mime-color-outline: #211626;
-  --mime-color-outline-control: #6a5b76;
-  --mime-color-shadow: #261626;
-  --mime-color-focus: #a83c14;
-  --mime-color-action: #f7c948;
-  --mime-color-on-action: #211626;
-  --mime-color-action-edge: #211626;
-  --mime-color-energy: #f2673a;
-  --mime-color-on-energy: #211626;
-  --mime-color-energy-edge: #211626;
-  --mime-color-success: #2dbf8e;
-  --mime-color-on-success: #211626;
-  --mime-color-success-edge: #211626;
-  --mime-color-danger: #c93344;
-  --mime-color-on-danger: #fff7eb;
-  --mime-color-danger-edge: #211626;
-  --mime-color-wave: #f2673a;
-  --mime-color-misprint: var(--mime-color-energy);
-  --mime-color-sky: #2dbf8e;
-  --mime-color-floor: #ffe6c9;
-  --mime-color-cloth: #f7c948;
-  --mime-color-cloth-ray: #f8d267;
-}
-[data-theme="classic-dark"] {
-  --mime-color-bg: #1b1623;
-  --mime-color-surface: #2a2036;
-  --mime-color-surface-sunken: #0f0b16;
-  --mime-color-text: #fff7eb;
-  --mime-color-text-muted: #b7a8c3;
-  --mime-color-text-accent: #ff9a6b;
-  --mime-color-text-success: #5fd3ab;
-  --mime-color-text-danger: #ff8a96;
-  --mime-color-outline: #0f0b16;
-  --mime-color-outline-control: #8d7c9c;
-  --mime-color-shadow: #0f0b16;
-  --mime-color-focus: #f7c948;
-  --mime-color-action: #f7c948;
-  --mime-color-on-action: #211626;
-  --mime-color-action-edge: #8a5f14;
-  --mime-color-energy: #f2673a;
-  --mime-color-on-energy: #211626;
-  --mime-color-energy-edge: #7a2d10;
-  --mime-color-success: #2dbf8e;
-  --mime-color-on-success: #211626;
-  --mime-color-success-edge: #125440;
-  --mime-color-danger: #c93344;
-  --mime-color-on-danger: #fff7eb;
-  --mime-color-danger-edge: #6b1521;
-  --mime-color-wave: #a83c14;
-  --mime-color-misprint: var(--mime-color-energy);
-  --mime-color-sky: #125440;
-  --mime-color-floor: #2a2036;
-  --mime-color-cloth: #8a5f14;
-  --mime-color-cloth-ray: #996e1b;
+  --mime-shadow-raised: 0.375rem 0.375rem 0 #0b1020;
+  --mime-shadow-floating: 0.5rem 0.5rem 0 #0b1020;
 }
 :root {
-  --mime-space-1: 0.25rem; /* Gap inside badges and chips; chip vertical padding. */
-  --mime-space-2: 0.5rem; /* Gap between icon and label in a button; badge padding. */
-  --mime-space-3: 0.75rem; /* Card header padding, gaps in card bodies and rankings. */
-  --mime-space-4: 1rem; /* Card body padding; gaps between stage parts and stage actions. */
-  --mime-space-6: 1.5rem; /* Button inline padding; stage padding. */
-  --mime-space-8: 2rem; /* Notice vertical padding. */
-  --mime-space-12: 3rem; /* Large button inline padding; space between page sections. */
-  --mime-radius-control: 0.75rem; /* Buttons and stickers. Tailwind `rounded-md`. */
-  --mime-radius-card: 1.25rem; /* Cards and the stage frame. Tailwind `rounded-lg`. */
-  --mime-radius-pill: 999px; /* Badges, chips, fields, player rows and segmented choices. */
-  --mime-text-caption: 0.8125rem; /* Badges and chips. */
-  --mime-text-body: 1rem; /* Body copy. */
-  --mime-text-lead: 1.125rem; /* Field text, setting labels. */
-  --mime-text-button: 1.5rem; /* Button labels, player names in rows. */
-  --mime-text-title: 1.75rem; /* Card titles. */
-  --mime-text-headline: 3rem; /* Headings, scores, large buttons, stickers. */
-  --mime-text-word: clamp(2.5rem, 15cqi, 6rem); /* The word to mime. Fluid on the stage width: never replace with a fixed size. */
-  --mime-text-stage: clamp(3.5rem, 22cqi, 9rem); /* The next player's name. Fluid on the stage width: never replace with a fixed size. */
-  --mime-stroke-line: 0.1875rem; /* Every outline: cards, badges, buttons, fields. */
-  --mime-stroke-focus: 0.1875rem; /* Focus ring width and offset. */
-  --mime-punch-md: 0.375rem; /* Resting shadow and press travel of buttons, cards, stickers, cut-outs. */
-  --mime-punch-lg: 0.5rem; /* Large buttons and stage blocks: the deepest print shadow. */
-  --mime-punch-ink: 0.06em; /* Offset of the double-ink misprint on Bangers headings; in em so it scales with the text. */
-  --mime-size-tap: 3rem; /* Minimum tap target in both directions; button and icon-button height. */
-  --mime-size-tap-lg: 3.75rem; /* Large buttons, player rows and fields. */
-  --mime-tilt-button: -1.5deg; /* Main buttons. Plain and disabled buttons stay straight. */
-  --mime-tilt-sticker: -4deg; /* Value stickers. */
-  --mime-tilt-row: 0.8deg; /* Ranking rows lean alternately by this angle (odd rows the other way, slightly less), like papers set down by hand. */
+  --mime-space-1: 0.25rem; /* Inside a badge. */
+  --mime-space-2: 0.5rem; /* Between an icon and its label. */
+  --mime-space-3: 0.75rem; /* Between close things. */
+  --mime-space-4: 1rem; /* Inside a card, between controls. */
+  --mime-space-6: 1.5rem; /* Inside a button, between groups. */
+  --mime-space-8: 2rem; /* Between blocks. */
+  --mime-space-12: 3rem; /* Between sections. */
+  --mime-radius-control: 0.75rem; /* Buttons, fields. */
+  --mime-radius-card: 1.25rem; /* Cards, sheets. */
+  --mime-radius-pill: 999px; /* Badges, choices. */
+  --mime-text-caption: 0.8125rem; /* Details. */
+  --mime-text-body: 1rem; /* Default. */
+  --mime-text-lead: 1.25rem; /* Introductions, fields, buttons. */
+  --mime-text-title: 1.75rem; /* Titles. */
+  --mime-text-headline: 3rem; /* The one loud thing. */
+  --mime-display-case: uppercase; /* Case of display text. Write it in sentence case at the source. */
+  --mime-display-weight: 900; /* Weight of display text. */
+  --mime-display-tracking: 0.04em; /* Letter spacing of display text. */
+  --mime-stroke-line: 0.1875rem; /* Every outline. */
+  --mime-stroke-focus: 0.1875rem; /* Focus ring: its width and its distance. */
+  --mime-tilt: -1.5deg; /* The lean of the main action. Nothing one reads or fills in leans. */
+  --mime-press: 0.375rem; /* How far a block travels when pressed, down and to the right. */
+  --mime-size-tap: 3rem; /* Smallest target for a finger, both ways. */
   --mime-motion-fast: 140ms; /* Presses. */
-  --mime-motion-base: 240ms; /* State changes, the wave moving. */
-  --mime-motion-slow: 420ms; /* Entrances (`.mime-enter`). */
-  --mime-motion-fly: 620ms; /* Anything lowered from the flies or pulled back up between two views. */
-  --mime-motion-scene: 900ms; /* The curtain opening or closing, and the logo travelling with it. */
-  --mime-ease-spring: cubic-bezier(0.22, 1, 0.36, 1); /* Every Mime It transition and entrance. */
-  --mime-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* Entrances of names, scores and stickers, and a button springing back after a press: a small overshoot. */
+  --mime-motion-base: 240ms; /* Changes of state. */
+  --mime-motion-slow: 420ms; /* Entrances. */
+  --mime-ease-spring: cubic-bezier(0.22, 1, 0.36, 1); /* Default. */
+  --mime-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* Something appears or springs back: a small overshoot. */
   --font-display: Bangers, system-ui, sans-serif;
   --font-body: system-ui, sans-serif;
-  --text-headline: 900 3rem/1.05 var(--font-display); /* Section headings, scores, large buttons. Variable `mime-text-headline`. */
-  --text-title: 900 1.75rem/1.05 var(--font-display); /* Card titles, player names in a ranking. Variable `mime-text-title`. */
-  --text-button: 900 1.5rem/1.1 var(--font-display); /* Button labels and player-row names. Variable `mime-text-button`. */
-  --text-lead: 400 1.125rem/1.4 var(--font-body); /* Field input text and setting labels. Variable `mime-text-lead`. */
-  --text-body: 400 1rem/1.5 var(--font-body); /* Everything that is not a name, word, score, title or button. Variable `mime-text-body`. */
-  --text-caption: 400 0.8125rem/1.4 var(--font-body); /* Badges and chips. Variable `mime-text-caption`. */
 }
 .headline {
   font-family: var(--font-display);
@@ -186,16 +91,9 @@
   font-weight: 900;
   letter-spacing: 0.04em;
 }
-.button {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-}
 .lead {
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   line-height: 1.4;
   font-weight: 400;
   letter-spacing: 0;

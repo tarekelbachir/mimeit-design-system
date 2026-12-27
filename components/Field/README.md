@@ -1,6 +1,7 @@
 # Field
 
-A pill-shaped text field with an inline action, used to add a player.
+What one fills in: a hollow in the page.
 
-- Markup: `<div class="mime-field"><input aria-label="…" placeholder="…"><button class="mime-plain-button">Add</button></div>`.
-- Sunken fill, `outline-control` border; on focus the border and a ring turn `mime-color-focus`. Height `mime-size-tap-lg`, text `mime-text-lead`.
+- Fill `surface-sunken`, line `outline`, `radius-control`, at least `size-tap` high. No shadow, no lean: only what can be pressed stands out.
+- The label is always visible, above. The placeholder is an example, never the label.
+- In error, the line and the hint turn `text-danger`, and the hint says how to fix it.

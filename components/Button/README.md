@@ -1,10 +1,9 @@
 # Button
 
-A tilted, printed block that is pushed into its own shadow when pressed: the main action of a screen.
+The action: a block one pushes.
 
-- Markup: `<button class="mime-button">`. The consumer supplies the label (one verb or word, sentence case; Bangers uppercases it) and an optional leading icon.
-- Variants: default `action` (yellow), `mime-button--energy`, `mime-button--success` (found, confirm), `mime-button--danger` (pass, remove), `mime-button--large` for the stage's main action (`mime-size-tap-lg`, `mime-text-headline`).
-- Press: the block travels its full depth (`mime-punch-md`, `mime-punch-lg` when large) into its shadow, which closes, then springs back on `mime-ease-pop`.
-- `disabled` turns it flat and straight on `surface-sunken` with `text-muted`.
-- One main button per screen, bottom centre. Height is a minimum (`mime-size-tap`). Use a plain button for secondary or per-row actions.
-- Never put a gradient on it.
+- Fill `action`, text `on-action` in the display face at `text-lead`, line `edge`, `radius-control`, `shadow-raised`, at least `size-tap` high.
+- It leans by `tilt`. Pressed, it travels by `press` and loses its shadow; it comes back with `ease-pop`.
+- One main button per view. Others are quiet: body face, underlined, no fill, no lean.
+- One verb, or one word. `danger` only when something is lost.
+- Disabled: `surface-sunken`, `text-muted`, flat and straight. Better: leave it active and say what is missing.

@@ -1,5 +1,4 @@
 # Logos
 
-- `logo.svg`: the Mime It wordmark from the design-system package, hand-lettered. One ink, drawn with `currentColor`. Shown as an `<img>` it renders black; inline it and set `color: var(--mime-color-text)` so it follows the theme. Square viewBox (1024), label "Mime It".
-- `app-logo.svg`: the app icon artwork used by the mobile app (an embedded bitmap; not recolourable).
-- `logo-inline.svg`: the wide wordmark of the mobile app, in teal; use it only on `bg` or `surface`.
+- `logo.svg`: the wordmark, hand-lettered, in one ink (`currentColor`). Inline it to colour it with `text`, or with an `on-*` role on a fill. Keep the height of its "I" clear around it. Never redraw, outline, tilt or animate its letters separately.
+- `mime.svg`: the mime, the only character of the brand. Plain shapes with fixed colours, the same in every theme. It never speaks, and nobody stands beside it.

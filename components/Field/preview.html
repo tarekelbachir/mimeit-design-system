@@ -1,8 +1,10 @@
-<!-- @dsCard group="Inputs" height=96 subtitle="static rendition of components.css" -->
+<!-- @dsCard group="Blocks" height=270 subtitle="at rest, and in error" -->
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Field</title></head>
 <body>
-<div style="padding:var(--mime-space-4)"><div class="mime-field" style="max-width:24rem"><input aria-label="Player name" placeholder="Add a player"><button class="mime-plain-button">Add</button></div></div>
+<div style="padding:var(--mime-space-6)">
+<div style="display:grid;gap:var(--mime-space-6);max-width:24rem"><label class="mime-field">Name<input placeholder="Emma"></label><label class="mime-field">Email<input value="emma@" aria-invalid="true"><small>Add what comes after the @.</small></label></div>
+</div>
 </body>
 </html>
