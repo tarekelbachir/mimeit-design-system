@@ -25,7 +25,8 @@ body { margin: 0; background: var(--mime-color-bg); color: var(--mime-color-text
 .mime-field [aria-invalid='true'] ~ small { color: var(--mime-color-text-danger); }
 
 /* Choice: one of a few. Native radios or checkboxes. */
-.mime-choice { display: inline-flex; flex-wrap: wrap; gap: var(--mime-space-1); margin: 0; padding: var(--mime-space-1); border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface); }
+.mime-choice { position: relative; display: inline-flex; flex-wrap: wrap; gap: var(--mime-space-1); margin: 0; padding: var(--mime-space-1); border: var(--mime-stroke-line) solid var(--mime-color-outline); border-radius: var(--mime-radius-pill); background: var(--mime-color-surface); }
+.mime-spoken { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mime-choice label { position: relative; }
 .mime-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .mime-choice span { display: grid; place-items: center; min-height: calc(var(--mime-size-tap) - 2 * var(--mime-space-1)); padding-inline: var(--mime-space-4); border-radius: var(--mime-radius-pill); font-weight: 700; transition: background var(--mime-motion-base) var(--mime-ease-spring); }
